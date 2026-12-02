@@ -4,7 +4,9 @@
     .header-actions { gap: 10px; }
     .header-link { padding: 10px 12px; font-size: 11px; }
     .hero { grid-template-columns: 1fr 1fr; }
-    .hero-copy { padding: 60px 7vw; }
+    .hero-copy { padding: 60px clamp(24px, 7vw, 72px); }
+    .hero h1 { height: auto; min-height: 96px; }
+    .hero-intro { height: auto; min-height: 95px; }
     .hero-art { min-height: 580px; }
     .book-grid { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
     .cover { height: 300px; }
@@ -23,9 +25,9 @@
     .hero h1 { height: auto; min-height: 96px; font-size: 36px; }
     .hero-intro { height: auto; min-height: 95px; }
     .hero-art { min-height: 0; padding: 0 0 34px; }
-    .hero-photo { min-height: 0; }
-    .hero-photo img { width: min(404px, 82%); }
-    .hero-photo .image-credit { width: min(404px, 82%); }
+    .hero-photo { width: min(404px, 82%); min-height: 0; align-items: center; margin: 0; }
+    .hero-photo img, .hero-photo .image-credit { width: 100%; }
+    .hero-photo img { height: auto; }
     .section-wrap { width: 84%; }
     .catalogue { padding-top: 63px; padding-bottom: 65px; }
     .section-heading { display: block; }

@@ -8,9 +8,13 @@ final class Livre extends AbstractEntity
     private string $title = '';
     private string $author = '';
     private string $genre = '';
+    private ?string $description = null;
     private ?string $imagePath = null;
     private string $coverColor = 'sage';
     private string $sellerPseudo = '';
+    private ?string $sellerAvatarPath = null;
+    private ?string $sellerCreatedAt = null;
+    private int $sellerBookCount = 0;
     private bool $available = true;
 
     public function setOwnerId(int|string $ownerId): void
@@ -53,6 +57,16 @@ final class Livre extends AbstractEntity
         return $this->genre;
     }
 
+    public function setDescription(?string $description): void
+    {
+        $this->description = $description;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
     public function setImagePath(?string $imagePath): void
     {
         $this->imagePath = $imagePath;
@@ -81,6 +95,36 @@ final class Livre extends AbstractEntity
     public function getSellerPseudo(): string
     {
         return $this->sellerPseudo;
+    }
+
+    public function setSellerAvatarPath(?string $sellerAvatarPath): void
+    {
+        $this->sellerAvatarPath = $sellerAvatarPath;
+    }
+
+    public function getSellerAvatarPath(): ?string
+    {
+        return $this->sellerAvatarPath;
+    }
+
+    public function setSellerCreatedAt(?string $sellerCreatedAt): void
+    {
+        $this->sellerCreatedAt = $sellerCreatedAt;
+    }
+
+    public function getSellerCreatedAt(): ?string
+    {
+        return $this->sellerCreatedAt;
+    }
+
+    public function setSellerBookCount(int|string $sellerBookCount): void
+    {
+        $this->sellerBookCount = (int) $sellerBookCount;
+    }
+
+    public function getSellerBookCount(): int
+    {
+        return $this->sellerBookCount;
     }
 
     public function setIsAvailable(bool|int|string $available): void

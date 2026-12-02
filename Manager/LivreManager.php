@@ -87,10 +87,19 @@ final class LivreManager extends AbstractEntityManager
                 books.title,
                 books.author,
                 books.genre,
+                books.description,
                 books.image_path,
                 books.cover_color,
                 books.is_available,
-                users.pseudo AS seller_pseudo
+                users.pseudo AS seller_pseudo,
+                users.avatar_path AS seller_avatar_path,
+                users.created_at AS seller_created_at,
+                (
+                    SELECT COUNT(*)
+                    FROM books AS owner_books
+                    WHERE owner_books.owner_id = books.owner_id
+                      AND owner_books.is_available = 1
+                ) AS seller_book_count
             FROM books
             INNER JOIN users ON users.id = books.owner_id
             WHERE books.id = :id
