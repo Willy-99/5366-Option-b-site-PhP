@@ -15,7 +15,11 @@ require __DIR__ . '/../partials/head.php';
                 <h1><?= htmlspecialchars($livre->getTitle(), ENT_QUOTES, 'UTF-8') ?></h1>
                 <p class="book-detail-author">de <?= htmlspecialchars($livre->getAuthor(), ENT_QUOTES, 'UTF-8') ?></p>
                 <?php if ($livre->getDescription() !== null && $livre->getDescription() !== ''): ?>
-                    <p class="book-detail-description"><?= nl2br(htmlspecialchars($livre->getDescription(), ENT_QUOTES, 'UTF-8')) ?></p>
+                    <div class="book-detail-description">
+                        <?php foreach (preg_split('/\R\s*\R/', trim($livre->getDescription())) as $paragraph): ?>
+                            <p><?= nl2br(htmlspecialchars($paragraph, ENT_QUOTES, 'UTF-8')) ?></p>
+                        <?php endforeach; ?>
+                    </div>
                 <?php endif; ?>
                 <div class="book-owner">
                     <?php if ($livre->getSellerAvatarPath() !== null): ?>
