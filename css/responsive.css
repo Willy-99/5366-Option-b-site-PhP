@@ -42,10 +42,7 @@
     .steps { grid-template-columns: 1fr; }
     .values-section { padding: 0 0 70px; }
     .values-banner { height: 190px; margin-bottom: 42px; }
-    .site-footer { flex-wrap: wrap; justify-content: center; text-align: center; padding: 25px 20px; }
-    .site-footer p { width: 100%; order: 3; }
-    .footer-about { order: 4; }
-    .home-footer .footer-links { width: 100%; justify-content: center; flex-wrap: wrap; order: 2; }
-    .home-footer .footer-copyright { order: 3; }
+    .site-footer { height: auto; min-height: 61px; justify-content: center; padding: 18px 20px; }
+    .footer-content { justify-content: center; flex-wrap: wrap; gap: 14px 22px; }
 }
 

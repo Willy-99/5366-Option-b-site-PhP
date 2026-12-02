@@ -47,9 +47,6 @@ require __DIR__ . '/../partials/head.php';
         </article>
     </main>
 
-    <footer class="site-footer">
-        <a class="brand brand-footer" href="index.php"><span class="brand-mark" aria-hidden="true">t.</span><span>TomTroc</span></a>
-        <p>Les belles histoires ne restent pas sur une étagère.</p>
-    </footer>
+    <?php require __DIR__ . '/../partials/footer.php'; ?>
 </body>
 </html>

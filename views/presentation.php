@@ -29,11 +29,6 @@ require __DIR__ . '/partials/head.php';
         </section>
     </main>
 
-    <footer class="site-footer">
-        <a class="brand brand-footer" href="index.php"><span class="brand-mark" aria-hidden="true">t.</span><span>TomTroc</span></a>
-        <p>Les belles histoires ne restent pas sur une étagère.</p>
-        <a class="footer-about" href="index.php?page=notre-projet">Notre démarche</a>
-        <span class="footer-credit">Fait pour les lecteurs <span aria-hidden="true">♡</span></span>
-    </footer>
+    <?php require __DIR__ . '/partials/footer.php'; ?>
 </body>
 </html>

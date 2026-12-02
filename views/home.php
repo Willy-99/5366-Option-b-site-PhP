@@ -92,13 +92,6 @@ require __DIR__ . '/partials/head.php';
         </section>
     </main>
 
-    <footer class="site-footer home-footer">
-        <a class="brand brand-footer" href="index.php" aria-label="Tom Troc, accueil"><span class="brand-mark" aria-hidden="true">t.</span><span>TomTroc</span></a>
-        <div class="footer-links" aria-label="Informations">
-            <span>Politique de confidentialité</span>
-            <span>Mentions légales</span>
-        </div>
-        <span class="footer-copyright">Tom Troc ©</span>
-    </footer>
+    <?php require __DIR__ . '/partials/footer.php'; ?>
 </body>
 </html>
