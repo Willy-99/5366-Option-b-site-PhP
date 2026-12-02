@@ -8,7 +8,11 @@ require __DIR__ . '/../partials/head.php';
     <?php require __DIR__ . '/../partials/header.php'; ?>
 
     <main class="book-detail-page">
-        <a class="text-link book-detail-back" href="index.php?page=livres">← Retour aux livres</a>
+        <nav class="book-detail-breadcrumb" aria-label="Fil d’Ariane">
+            <a href="index.php?page=livres">Nos livres</a>
+            <span aria-hidden="true">&gt;</span>
+            <span aria-current="page"><?= htmlspecialchars($livre->getTitle(), ENT_QUOTES, 'UTF-8') ?></span>
+        </nav>
 
         <article class="book-detail">
             <div class="book-detail-copy">
