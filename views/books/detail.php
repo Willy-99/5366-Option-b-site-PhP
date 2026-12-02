@@ -15,6 +15,7 @@ require __DIR__ . '/../partials/head.php';
                 <h1><?= htmlspecialchars($livre->getTitle(), ENT_QUOTES, 'UTF-8') ?></h1>
                 <p class="book-detail-author">de <?= htmlspecialchars($livre->getAuthor(), ENT_QUOTES, 'UTF-8') ?></p>
                 <?php if ($livre->getDescription() !== null && $livre->getDescription() !== ''): ?>
+                    <hr class="book-detail-divider" aria-hidden="true">
                     <p class="book-section-label">Description</p>
                     <div class="book-detail-description">
                         <?php foreach (preg_split('/\R\s*\R/', trim($livre->getDescription())) as $paragraph): ?>
