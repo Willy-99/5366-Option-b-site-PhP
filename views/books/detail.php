@@ -15,19 +15,21 @@ require __DIR__ . '/../partials/head.php';
                 <h1><?= htmlspecialchars($livre->getTitle(), ENT_QUOTES, 'UTF-8') ?></h1>
                 <p class="book-detail-author">de <?= htmlspecialchars($livre->getAuthor(), ENT_QUOTES, 'UTF-8') ?></p>
                 <?php if ($livre->getDescription() !== null && $livre->getDescription() !== ''): ?>
+                    <p class="book-section-label">Description</p>
                     <div class="book-detail-description">
                         <?php foreach (preg_split('/\R\s*\R/', trim($livre->getDescription())) as $paragraph): ?>
                             <p><?= nl2br(htmlspecialchars($paragraph, ENT_QUOTES, 'UTF-8')) ?></p>
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
+                <p class="book-section-label book-owner-heading">Propriétaire</p>
                 <div class="book-owner">
                     <?php if ($livre->getSellerAvatarPath() !== null): ?>
                         <img class="seller-avatar" src="<?= htmlspecialchars($livre->getSellerAvatarPath(), ENT_QUOTES, 'UTF-8') ?>" alt="">
                     <?php else: ?>
                         <span class="seller-avatar seller-avatar-fallback" aria-hidden="true"><?= htmlspecialchars(strtoupper(substr($livre->getSellerPseudo(), 0, 1)), ENT_QUOTES, 'UTF-8') ?></span>
                     <?php endif; ?>
-                    <span><span class="book-owner-label">Proposé par</span><?= htmlspecialchars($livre->getSellerPseudo(), ENT_QUOTES, 'UTF-8') ?></span>
+                    <span><?= htmlspecialchars($livre->getSellerPseudo(), ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
                 <a class="button button-green seller-message-button" href="index.php?page=messagerie&amp;destinataire_id=<?= $livre->getOwnerId() ?>">Envoyer un message</a>
             </div>
