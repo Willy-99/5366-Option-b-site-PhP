@@ -4,18 +4,19 @@
 .account-card { min-width: 0; min-height: 508px; padding: 42px 45px; border-radius: 20px; background: #fff; box-shadow: 0 12px 40px rgba(23, 51, 46, .04); }
 .account-identity-card { display: flex; flex-direction: column; align-items: center; }
 .account-avatar-area { display: flex; flex-direction: column; align-items: center; }
-.account-avatar-frame { width: 135px; height: 135px; border-radius: 50%; place-items: center; overflow: hidden; background: #edf2f6; }
+.account-avatar-frame { width: 135px; height: 135px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: #edf2f6; }
 .account-avatar { width: 100%; height: 100%; object-fit: cover; }
 .account-avatar-fallback { color: var(--green-dark); font-family: var(--serif); font-size: 64px; }
 .avatar-edit-form { margin-top: 10px; }
-.avatar-modify-button { min-width: 100px; padding: 9px 18px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--green); border-radius: 2px; color: var(--green-dark); font-family: 'Inter', Arial, sans-serif; font-size: 12px; cursor: pointer; }
-.avatar-modify-button:hover { background: #edf8f2; }
+.avatar-modify-button { padding: 0; display: inline-block; border: 0; background: transparent; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; text-decoration: underline; cursor: pointer; }
+.avatar-modify-button:hover { color: var(--dark-grey); }
 .account-divider { width: 242px; height: 1px; margin: 27px 0 35px; border: 0; background: var(--grey); }
 .account-profile-summary { width: 134px; text-align: left; }
 .account-profile-summary h1 { margin: 0 0 7px; color: var(--dark-grey); font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; }
-.account-joined { margin: 0 0 24px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; }
+.account-joined { margin: 0 0 24px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; white-space: nowrap; }
 .account-library-label { margin: 0 0 5px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 8px; font-weight: 600; text-transform: uppercase; }
-.account-library-count { margin: 0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 13px; }
+.account-library-count { margin: 0; display: flex; align-items: center; gap: 7px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 13px; }
+.account-library-count svg { flex: 0 0 11px; }
 .account-public-link { margin-top: 15px; display: inline-block; color: var(--green-dark); font-size: 10px; text-decoration: underline; }
 .account-personal-card { padding: 52px 55px; }
 .account-personal-card h2 { margin: 0 0 35px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 400; }
