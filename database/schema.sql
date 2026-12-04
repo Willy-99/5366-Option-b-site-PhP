@@ -25,10 +25,12 @@ CREATE TABLE IF NOT EXISTS books (
     image_path VARCHAR(255) NULL,
     cover_color VARCHAR(24) NOT NULL DEFAULT 'sage',
     is_available TINYINT(1) NOT NULL DEFAULT 1,
+    status VARCHAR(24) NOT NULL DEFAULT 'available',
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     KEY idx_books_available_created (is_available, created_at),
+    KEY idx_books_status_created (status, created_at),
     KEY idx_books_title (title),
     CONSTRAINT fk_books_owner FOREIGN KEY (owner_id) REFERENCES users (id)
         ON UPDATE CASCADE

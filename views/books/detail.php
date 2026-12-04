@@ -28,15 +28,22 @@ require __DIR__ . '/../partials/head.php';
                     </div>
                 <?php endif; ?>
                 <p class="book-section-label book-owner-heading">Propriétaire</p>
-                <div class="book-owner">
+                <a class="book-owner" href="index.php?page=profil&amp;id=<?= $livre->getOwnerId() ?>" aria-label="Voir le profil de <?= htmlspecialchars($livre->getSellerPseudo(), ENT_QUOTES, 'UTF-8') ?>">
                     <?php if ($livre->getSellerAvatarPath() !== null): ?>
                         <img class="seller-avatar" src="<?= htmlspecialchars($livre->getSellerAvatarPath(), ENT_QUOTES, 'UTF-8') ?>" alt="">
                     <?php else: ?>
                         <span class="seller-avatar seller-avatar-fallback" aria-hidden="true"><?= htmlspecialchars(strtoupper(substr($livre->getSellerPseudo(), 0, 1)), ENT_QUOTES, 'UTF-8') ?></span>
                     <?php endif; ?>
                     <span><?= htmlspecialchars($livre->getSellerPseudo(), ENT_QUOTES, 'UTF-8') ?></span>
-                </div>
-                <a class="button button-green seller-message-button" href="index.php?page=messagerie&amp;destinataire_id=<?= $livre->getOwnerId() ?>&amp;livre_id=<?= $livre->getId() ?>">Envoyer un message</a>
+                </a>
+                <?php if ($livre->getStatus() !== 'available'): ?>
+                    <p class="book-detail-status">Statut : <?= htmlspecialchars(['reserved' => 'Réservé', 'unavailable' => 'Indisponible'][$livre->getStatus()] ?? 'Indisponible', ENT_QUOTES, 'UTF-8') ?></p>
+                <?php endif; ?>
+                <?php if ((int) ($_SESSION['user_id'] ?? 0) === $livre->getOwnerId()): ?>
+                    <a class="button button-light seller-message-button" href="index.php?page=modifier-livre&amp;id=<?= $livre->getId() ?>">Modifier mon livre</a>
+                <?php elseif ($livre->getStatus() === 'available'): ?>
+                    <a class="button button-green seller-message-button" href="index.php?page=messagerie&amp;destinataire_id=<?= $livre->getOwnerId() ?>&amp;livre_id=<?= $livre->getId() ?>">Envoyer un message</a>
+                <?php endif; ?>
             </div>
 
             <div class="cover cover-<?= htmlspecialchars($livre->getCoverColor(), ENT_QUOTES, 'UTF-8') ?> book-detail-cover">

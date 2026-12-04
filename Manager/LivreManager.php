@@ -18,6 +18,7 @@ final class LivreManager extends AbstractEntityManager
                 books.genre,
                 books.image_path,
                 books.cover_color,
+                books.status,
                 books.is_available,
                 users.pseudo AS seller_pseudo
             FROM books
@@ -51,6 +52,7 @@ final class LivreManager extends AbstractEntityManager
                 books.genre,
                 books.image_path,
                 books.cover_color,
+                books.status,
                 books.is_available,
                 users.pseudo AS seller_pseudo
             FROM books
@@ -88,6 +90,7 @@ final class LivreManager extends AbstractEntityManager
                 books.description,
                 books.image_path,
                 books.cover_color,
+                books.status,
                 books.is_available,
                 users.pseudo AS seller_pseudo,
                 users.avatar_path AS seller_avatar_path,
@@ -108,5 +111,95 @@ final class LivreManager extends AbstractEntityManager
         $data = $statement->fetch();
 
         return $data === false ? null : new Livre($data);
+    }
+
+    /** @return Livre[] */
+    public function getBooksByOwnerId(int $ownerId, bool $availableOnly = false): array
+    {
+        $sql = <<<'SQL'
+            SELECT books.id, books.owner_id, books.title, books.author, books.genre,
+                   books.description, books.image_path, books.cover_color, books.status,
+                   books.is_available, users.pseudo AS seller_pseudo
+            FROM books
+            INNER JOIN users ON users.id = books.owner_id
+            WHERE books.owner_id = :owner_id
+            SQL;
+
+        if ($availableOnly) {
+            $sql .= " AND books.status = 'available'";
+        }
+
+        $sql .= ' ORDER BY books.created_at DESC, books.id DESC';
+        $statement = $this->db->query($sql, ['owner_id' => $ownerId]);
+        $books = [];
+
+        while ($data = $statement->fetch()) {
+            $books[] = new Livre($data);
+        }
+
+        return $books;
+    }
+
+    public function create(Livre $book): Livre
+    {
+        $this->db->query(
+            <<<'SQL'
+                INSERT INTO books (owner_id, title, author, genre, description, image_path, cover_color, status, is_available)
+                VALUES (:owner_id, :title, :author, :genre, :description, :image_path, :cover_color, :status, :is_available)
+                SQL,
+            [
+                'owner_id' => $book->getOwnerId(),
+                'title' => $book->getTitle(),
+                'author' => $book->getAuthor(),
+                'genre' => $book->getGenre(),
+                'description' => $book->getDescription(),
+                'image_path' => $book->getImagePath(),
+                'cover_color' => $book->getCoverColor(),
+                'status' => $book->getStatus(),
+                'is_available' => $book->isAvailable() ? 1 : 0,
+            ]
+        );
+
+        $book->setId($this->db->getPDO()->lastInsertId());
+
+        return $book;
+    }
+
+    public function updateForOwner(Livre $book, int $ownerId): bool
+    {
+        $statement = $this->db->query(
+            <<<'SQL'
+                UPDATE books
+                SET title = :title,
+                    author = :author,
+                    description = :description,
+                    image_path = :image_path,
+                    status = :status,
+                    is_available = :is_available
+                WHERE id = :id AND owner_id = :owner_id
+                SQL,
+            [
+                'title' => $book->getTitle(),
+                'author' => $book->getAuthor(),
+                'description' => $book->getDescription(),
+                'image_path' => $book->getImagePath(),
+                'status' => $book->getStatus(),
+                'is_available' => $book->isAvailable() ? 1 : 0,
+                'id' => $book->getId(),
+                'owner_id' => $ownerId,
+            ]
+        );
+
+        return $statement->rowCount() > 0;
+    }
+
+    public function deleteForOwner(int $bookId, int $ownerId): bool
+    {
+        $statement = $this->db->query(
+            'DELETE FROM books WHERE id = :id AND owner_id = :owner_id',
+            ['id' => $bookId, 'owner_id' => $ownerId]
+        );
+
+        return $statement->rowCount() > 0;
     }
 }

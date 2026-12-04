@@ -9,6 +9,7 @@ final class Livre extends AbstractEntity
     private ?string $description = null;
     private ?string $imagePath = null;
     private string $coverColor = 'sage';
+    private string $status = 'available';
     private string $sellerPseudo = '';
     private ?string $sellerAvatarPath = null;
     private ?string $sellerCreatedAt = null;
@@ -96,6 +97,17 @@ final class Livre extends AbstractEntity
         $this->coverColor = $coverColor;
     }
 
+    public function setStatus(string $status): void
+    {
+        $this->status = $status;
+        $this->available = $status === 'available';
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
     public function getCoverColor(): string
     {
         return $this->coverColor;
@@ -144,10 +156,16 @@ final class Livre extends AbstractEntity
     public function setIsAvailable(bool|int|string $available): void
     {
         $this->available = (bool) $available;
+
+        if ($this->available) {
+            $this->status = 'available';
+        } elseif ($this->status === 'available') {
+            $this->status = 'unavailable';
+        }
     }
 
     public function isAvailable(): bool
     {
-        return $this->available;
+        return $this->status === 'available';
     }
 }

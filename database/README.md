@@ -8,12 +8,17 @@ Le projet utilise MySQL/MariaDB avec l'extension PDO de PHP. Aucun paquet extern
 2. Ouvrir `http://localhost/phpmyadmin`.
 3. Dans phpMyAdmin, ouvrir l'onglet **Importer** et importer `schema.sql`.
 4. Importer ensuite `sample-data.sql` pour ajouter les lecteurs et livres d'exemple.
-5. Importer `messaging-schema.sql` pour créer les tables de conversations et de messages.
-6. Recharger l'accueil ou ouvrir `index.php?page=livres`.
+5. Importer `library-schema.sql` pour ajouter le statut de chaque livre.
+6. Importer `messaging-schema.sql` pour créer les tables de conversations et de messages.
+7. Recharger l'accueil ou ouvrir `index.php?page=livres`.
 
-Les réglages par défaut sont l'hôte `127.0.0.1`, la base `tomtroc`, l'utilisateur `root` et un mot de passe vide. Pour une installation locale, copie `config/database.example.php` sous le nom `config/database.local.php` et renseigne tes paramètres. Ce fichier est ignoré par Git afin que les identifiants ne soient pas publiés. En environnement serveur, tu peux définir `DB_HOST`, `DB_NAME`, `DB_USER` et `DB_PASSWORD` dans l'environnement PHP ; ces variables sont prioritaires.
+Si `tomtroc` existe déjà, ne réimporte pas `schema.sql` ni `sample-data.sql` : importe `library-schema.sql` pour ajouter le statut aux livres et, si nécessaire, `messaging-schema.sql` pour créer les tables de messagerie.
 
-Les lignes d'exemple ont `image_path = NULL`, car la photo d'un livre est facultative à la création. Le site affiche alors une couverture de remplacement. Pour afficher une vraie image, placer le fichier sous `public/images/` et enregistrer son chemin relatif, par exemple `public/images/books/mon-livre.jpg`, dans `books.image_path`.
+Les paramètres sont centralisés dans `.env` à la racine du projet. Si ce fichier n'existe pas, copie `.env.example` sous le nom `.env`, puis renseigne les identifiants MySQL. Le fichier `.env` est ignoré par Git afin que le mot de passe ne soit pas publié. En environnement serveur, les variables `DB_HOST`, `DB_NAME`, `DB_USER` et `DB_PASSWORD` définies dans l'environnement PHP sont prioritaires sur `.env`.
+
+Les livres ont un statut `available` (Disponible), `reserved` (Réservé) ou `unavailable` (Indisponible). Seuls les livres disponibles apparaissent dans le catalogue public. Le statut est stocké dans `books.status`; `books.is_available` est maintenu pour compatibilité avec les anciennes requêtes du projet.
+
+Les images téléversées depuis **Mon compte** sont acceptées aux formats JPG, PNG, GIF et WebP, jusqu'à 5 Mo, puis enregistrées dans `public/uploads/books/`. Une image reste facultative ; sans image, le site affiche une couverture de remplacement.
 
 Les comptes présents dans `sample-data.sql` servent à afficher les pseudos des vendeurs. Pour créer et utiliser un compte de connexion, passe par `index.php?page=inscription` : le mot de passe est enregistré sous forme de hash. Les comptes d'exemple n'ont pas de mot de passe de démonstration documenté.
 

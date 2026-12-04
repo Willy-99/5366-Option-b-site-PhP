@@ -1,15 +1,7 @@
 <?php
 
 require_once __DIR__ . '/config/autoload.php';
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'httponly' => true,
-        'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
-        'samesite' => 'Lax',
-    ]);
-    session_start();
-}
+require_once __DIR__ . '/config/config.php';
 
 $page = $_GET['page'] ?? 'accueil';
 try {
@@ -35,6 +27,14 @@ try {
             $accountController = new AccountController();
             $accountController->showAccount();
             break;
+        case 'ajouter-livre':
+            $accountController = new AccountController();
+            $accountController->addBook();
+            break;
+        case 'supprimer-livre':
+            $accountController = new AccountController();
+            $accountController->deleteBook();
+            break;
         case 'supprimer-compte':
             $accountController = new AccountController();
             $accountController->deleteAccount();
@@ -54,6 +54,10 @@ try {
         case 'livre':
             $livreController = new LivreController();
             $livreController->showDetailBook();
+            break;
+        case 'profil':
+            $profileController = new ProfileController();
+            $profileController->showProfile();
             break;
         case 'modifier-livre':
             $livreController = new LivreController();

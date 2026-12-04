@@ -1,2 +1,6 @@
-/config/database.local.php
+/.env
+/.env.*
+!/.env.example
+/public/uploads/books/*
+!/public/uploads/books/.gitkeep
 /.vs/

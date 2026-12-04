@@ -72,6 +72,7 @@ SET book.owner_id = owner.id,
     book.image_path = sample.image_path,
     book.cover_color = sample.cover_color,
     book.is_available = 1,
+    book.status = 'available',
     book.created_at = NOW() - INTERVAL sample.sort_order MINUTE;
 
 INSERT INTO books (owner_id, title, author, genre, description, image_path, cover_color, is_available, created_at)

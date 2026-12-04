@@ -1,0 +1,26 @@
+.public-profile-page { min-height: calc(100vh - 143px); padding: 52px 0 70px; }
+.public-profile-heading { width: min(1120px, 87%); margin: 0 auto 46px; padding: 28px 32px; display: flex; align-items: center; gap: 20px; background: var(--white); }
+.public-profile-avatar { width: 76px; height: 76px; flex: 0 0 76px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: #e6eee8; color: var(--green-dark); font-family: var(--serif); font-size: 34px; }
+.public-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.public-profile-heading .eyebrow { margin-bottom: 5px; }
+.public-profile-heading h1 { margin: 0; color: #000; font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 400; }
+.public-profile-heading p:last-child { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+.public-profile-heading .button { margin-left: auto; padding: 14px 20px; font-size: 11px; }
+.public-profile-books { padding-top: 20px; padding-bottom: 50px; background: var(--white); }
+.public-profile-books .section-heading { justify-content: space-between; text-align: left; }
+.public-profile-books .section-heading h2 { font-size: 30px; }
+.public-profile-books .section-heading span { color: var(--muted); font-size: 11px; }
+
+.book-detail-status { width: min(485px, 100%); margin: -10px 0 18px; color: var(--muted); font-size: 11px; }
+.book-owner { color: inherit; text-decoration: none; }
+.book-owner:hover { color: var(--green-dark); }
+
+@media (max-width: 700px) {
+    .public-profile-page { padding-top: 30px; }
+    .public-profile-heading { width: 92%; margin-bottom: 30px; padding: 22px 18px; flex-wrap: wrap; }
+    .public-profile-avatar { width: 60px; height: 60px; flex-basis: 60px; }
+    .public-profile-heading h1 { font-size: 28px; }
+    .public-profile-heading .button { width: 100%; margin: 0; }
+    .public-profile-books .section-heading { display: flex; align-items: end; gap: 10px; }
+    .public-profile-books .section-heading h2 { font-size: 25px; }
+}

@@ -8,7 +8,7 @@ final class View
         private string $title,
         private string $currentPage = ''
     ) {
-        $this->viewsDirectory = dirname(__DIR__, 2) . '/views';
+        $this->viewsDirectory = rtrim(VIEWS_PATH, '/\\');
     }
 
     /**

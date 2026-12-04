@@ -65,6 +65,11 @@ final class UserService
         return $this->userManager->getById($id);
     }
 
+    public function getPublicProfileById(int $id): ?User
+    {
+        return $this->userManager->getPublicProfileById($id);
+    }
+
     /**
      * Met à jour le pseudo, l'adresse e-mail et, si fourni, le mot de passe.
      * @return array{user: User|null, errors: string[]}

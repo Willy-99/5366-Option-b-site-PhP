@@ -45,20 +45,68 @@ final class LivreController
     /** Affiche le formulaire de modification d'un livre existant. */
     public function editBook(): void
     {
+        $userId = filter_var($_SESSION['user_id'] ?? null, FILTER_VALIDATE_INT);
+
+        if ($userId === false || $userId === null || $userId < 1) {
+            $this->redirect('index.php?page=connexion');
+        }
+
         $livre = Livre::GetById($_GET['id'] ?? null);
 
-        if ($livre === null) {
+        if ($livre === null || $livre->getOwnerId() !== (int) $userId) {
             $this->showBookNotFound();
             return;
         }
 
-        $view = new View('Modifier un livre - TomTroc', 'livres');
-        $view->render('books/edit', ['livre' => $livre]);
+        $libraryService = new LibraryService();
+        $csrfService = new CsrfService();
+        $errors = [];
+        $formValues = [
+            'title' => $livre->getTitle(),
+            'author' => $livre->getAuthor(),
+            'description' => $livre->getDescription() ?? '',
+            'status' => $livre->getStatus(),
+        ];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $formValues = [
+                'title' => isset($_POST['title']) && is_string($_POST['title']) ? $_POST['title'] : '',
+                'author' => isset($_POST['author']) && is_string($_POST['author']) ? $_POST['author'] : '',
+                'description' => isset($_POST['description']) && is_string($_POST['description']) ? $_POST['description'] : '',
+                'status' => isset($_POST['status']) && is_string($_POST['status']) ? $_POST['status'] : 'available',
+            ];
+
+            if (!$csrfService->isValid($_POST['csrf_token'] ?? null)) {
+                $errors[] = 'Le formulaire a expiré. Recharge la page et réessaie.';
+            } else {
+                $result = $libraryService->updateBook((int) $userId, $livre->getId(), $_POST, $_FILES['image'] ?? []);
+                $errors = $result['errors'];
+
+                if ($errors === []) {
+                    $_SESSION['flash_message'] = 'Les informations du livre ont été mises à jour.';
+                    $this->redirect('index.php?page=compte');
+                }
+            }
+        }
+
+        (new View('Modifier un livre - TomTroc', 'compte'))->render('books/edit', [
+            'livre' => $livre,
+            'errors' => $errors,
+            'formValues' => $formValues,
+            'bookStatusOptions' => $libraryService->getStatusOptions(),
+            'csrfToken' => $csrfService->getToken(),
+        ]);
     }
 
     private function showBookNotFound(): void
     {
         http_response_code(404);
         (new View('Livre introuvable - TomTroc', 'livres'))->render('errors/not-found');
+    }
+
+    private function redirect(string $url): void
+    {
+        header('Location: ' . $url);
+        exit;
     }
 }

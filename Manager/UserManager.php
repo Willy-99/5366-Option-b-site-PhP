@@ -30,6 +30,17 @@ final class UserManager extends AbstractEntityManager
         return $data === false ? null : new User($data);
     }
 
+    public function getPublicProfileById(int $id): ?User
+    {
+        $statement = $this->db->query(
+            'SELECT id, pseudo, avatar_path, created_at FROM users WHERE id = :id LIMIT 1',
+            ['id' => $id]
+        );
+        $data = $statement->fetch();
+
+        return $data === false ? null : new User($data);
+    }
+
     public function getByEmail(string $email): ?User
     {
         $sql = 'SELECT id, pseudo, email, password_hash, avatar_path, created_at FROM users WHERE email = :email LIMIT 1';
