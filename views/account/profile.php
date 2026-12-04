@@ -56,7 +56,6 @@ require __DIR__ . '/../partials/head.php';
                         </svg>
                         <span><?= count($books) ?> livre<?= count($books) > 1 ? 's' : '' ?></span>
                     </p>
-                    <a class="account-public-link" href="index.php?page=profil&amp;id=<?= $user->getId() ?>">Voir mon profil public</a>
                 </div>
             </section>
 
