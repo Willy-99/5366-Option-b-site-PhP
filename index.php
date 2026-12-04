@@ -35,6 +35,14 @@ try {
             $accountController = new AccountController();
             $accountController->deleteBook();
             break;
+        case 'changer-disponibilite':
+            $accountController = new AccountController();
+            $accountController->changeAvailability();
+            break;
+        case 'modifier-avatar':
+            $accountController = new AccountController();
+            $accountController->updateAvatar();
+            break;
         case 'supprimer-compte':
             $accountController = new AccountController();
             $accountController->deleteAccount();

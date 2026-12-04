@@ -5,8 +5,12 @@ final class BookImageService
     private const MAX_FILE_SIZE = 5242880;
 
     /** @return array{path: string|null, error: string|null} */
-    public function store(array $file): array
+    public function store(array $file, string $category = 'books'): array
     {
+        if (!in_array($category, ['books', 'avatars'], true)) {
+            return ['path' => null, 'error' => 'Le dossier de destination de l’image est invalide.'];
+        }
+
         $uploadError = $file['error'] ?? UPLOAD_ERR_NO_FILE;
 
         if ($uploadError === UPLOAD_ERR_NO_FILE) {
@@ -34,7 +38,7 @@ final class BookImageService
             return ['path' => null, 'error' => 'Choisis une image JPG, PNG, GIF ou WebP.'];
         }
 
-        $relativeDirectory = 'public/uploads/books';
+        $relativeDirectory = 'public/uploads/' . $category;
         $absoluteDirectory = dirname(__DIR__) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativeDirectory);
 
         if (!is_dir($absoluteDirectory) && !mkdir($absoluteDirectory, 0775, true) && !is_dir($absoluteDirectory)) {
@@ -53,14 +57,14 @@ final class BookImageService
 
     public function deleteUploadedImage(?string $relativePath): void
     {
-        $uploadPrefix = 'public/uploads/books/';
+        $uploadPrefix = 'public/uploads/';
 
         if ($relativePath === null || !str_starts_with($relativePath, $uploadPrefix)) {
             return;
         }
 
         $projectRoot = realpath(dirname(__DIR__));
-        $uploadDirectory = realpath(dirname(__DIR__) . '/public/uploads/books');
+        $uploadDirectory = realpath(dirname(__DIR__) . '/public/uploads');
         $filePath = realpath(dirname(__DIR__) . '/' . $relativePath);
 
         if ($projectRoot === false || $uploadDirectory === false || $filePath === false

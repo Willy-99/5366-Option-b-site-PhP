@@ -119,6 +119,25 @@ final class LibraryService
         return $deleted;
     }
 
+    public function updateBookStatus(int $ownerId, int $bookId, string $status): bool
+    {
+        if (!isset(self::STATUSES[$status])) {
+            return false;
+        }
+
+        $book = Livre::GetById($bookId);
+
+        if ($book === null || $book->getOwnerId() !== $ownerId) {
+            return false;
+        }
+
+        if ($book->getStatus() === $status) {
+            return true;
+        }
+
+        return $this->bookManager->updateStatusForOwner($bookId, $ownerId, $status);
+    }
+
     /** @return array{array{title: string, author: string, description: string, status: string}, string[]} */
     private function validateBookData(array $data): array
     {

@@ -70,6 +70,20 @@ final class UserService
         return $this->userManager->getPublicProfileById($id);
     }
 
+    public function updateAvatar(int $id, string $avatarPath): ?User
+    {
+        $user = $this->userManager->getById($id);
+
+        if ($user === null) {
+            return null;
+        }
+
+        $user->setAvatarPath($avatarPath);
+        $this->userManager->update($user);
+
+        return $user;
+    }
+
     /**
      * Met à jour le pseudo, l'adresse e-mail et, si fourni, le mot de passe.
      * @return array{user: User|null, errors: string[]}
@@ -101,7 +115,7 @@ final class UserService
                 $errors[] = 'Le nouveau mot de passe doit contenir au moins 8 caractères.';
             }
 
-            if ($newPassword !== $passwordConfirmation) {
+            if ($passwordConfirmation !== '' && $newPassword !== $passwordConfirmation) {
                 $errors[] = 'Les deux nouveaux mots de passe ne correspondent pas.';
             }
         } elseif ($passwordConfirmation !== '') {
