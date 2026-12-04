@@ -33,6 +33,9 @@ final class View
         $pageTitle = $this->title;
         $currentPage = $this->currentPage;
         extract($data, EXTR_SKIP);
+        $messageUnreadCount = isset($data['messageUnreadCount'])
+            ? (int) $data['messageUnreadCount']
+            : (int) ($GLOBALS['messageUnreadCount'] ?? 0);
 
         require $templatePath;
     }

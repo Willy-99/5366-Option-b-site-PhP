@@ -4,18 +4,50 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config/autoload.php';
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'httponly' => true,
+        'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
+
 $page = $_GET['page'] ?? 'accueil';
 try {
+    $messageUnreadCount = 0;
+    $currentUserId = filter_var($_SESSION['user_id'] ?? null, FILTER_VALIDATE_INT);
+
+    if ($currentUserId !== false && $currentUserId !== null && $currentUserId > 0) {
+        $messageUnreadCount = (new MessageManager())->getUnreadCount((int) $currentUserId);
+    }
+
+    $GLOBALS['messageUnreadCount'] = $messageUnreadCount;
+
     switch ($page) {
         case 'connexion':
-        case 'compte':
-        case 'messagerie':
             $authController = new AuthController();
             $authController->login();
             break;
         case 'inscription':
             $authController = new AuthController();
             $authController->register();
+            break;
+        case 'compte':
+            $accountController = new AccountController();
+            $accountController->showAccount();
+            break;
+        case 'supprimer-compte':
+            $accountController = new AccountController();
+            $accountController->deleteAccount();
+            break;
+        case 'messagerie':
+            $messageController = new MessageController();
+            $messageController->showInbox();
+            break;
+        case 'deconnexion':
+            $authController = new AuthController();
+            $authController->logout();
             break;
         case 'livres':
             $livreController = new LivreController();

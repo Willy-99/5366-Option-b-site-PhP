@@ -14,13 +14,18 @@ require __DIR__ . '/../partials/head.php';
                 <h1 id="auth-title">Connexion</h1>
                 <p class="auth-intro">Retrouvez votre bibliothèque et vos conversations.</p>
 
-                <?php if ($formNotice !== null): ?>
-                    <p class="form-notice" role="status"><?= htmlspecialchars($formNotice, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php if ($errors !== []): ?>
+                    <ul class="form-errors" role="alert">
+                        <?php foreach ($errors as $error): ?>
+                            <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                        <?php endforeach; ?>
+                    </ul>
                 <?php endif; ?>
 
                 <form class="auth-form" action="index.php?page=connexion" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                     <label for="email">Adresse e-mail</label>
-                    <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required>
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" value="<?= htmlspecialchars($formValues['email'], ENT_QUOTES, 'UTF-8') ?>" required>
 
                     <label for="password">Mot de passe</label>
                     <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>

@@ -28,6 +28,11 @@
 .image-credit { position: absolute; right: 12px; bottom: 12px; padding: 6px 8px; border-radius: 2px; background: rgba(23, 51, 46, .72); color: white; font-size: 9px; }
 .image-credit:hover { text-decoration: underline; }
 .form-notice { margin: 0 0 18px; padding: 11px 12px; border-left: 3px solid #d3aa5f; background: #f8f3e7; color: #665536; font-size: 11px; line-height: 1.5; }
+.form-errors { margin: 0 0 18px; padding: 11px 12px 11px 28px; border-left: 3px solid #b54949; background: #fbefef; color: #7b2d2d; font-size: 11px; line-height: 1.6; }
+.form-success { margin: 0 0 18px; padding: 11px 12px; border-left: 3px solid var(--green); background: #edf6ef; color: var(--green-dark); font-size: 11px; line-height: 1.5; }
+.header-logout-form { display: inline-flex; margin: 0; }
+.header-logout { background: transparent; color: #52645d; font-family: 'Inter', Arial, sans-serif; cursor: pointer; }
+.header-logout:hover { background: var(--ink); color: white; }
 .auth-footer { min-height: 56px; padding: 16px 6.5vw; display: flex; justify-content: space-between; gap: 16px; color: #79857f; font-size: 10px; }
 .auth-footer a { color: var(--green-dark); font-weight: 700; }
 

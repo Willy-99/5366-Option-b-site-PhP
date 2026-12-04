@@ -14,19 +14,27 @@ require __DIR__ . '/../partials/head.php';
                 <h1 id="auth-title">Créer un compte</h1>
                 <p class="auth-intro">Quelques informations suffisent pour commencer.</p>
 
-                <?php if ($formNotice !== null): ?>
-                    <p class="form-notice" role="status"><?= htmlspecialchars($formNotice, ENT_QUOTES, 'UTF-8') ?></p>
+                <?php if ($errors !== []): ?>
+                    <ul class="form-errors" role="alert">
+                        <?php foreach ($errors as $error): ?>
+                            <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                        <?php endforeach; ?>
+                    </ul>
                 <?php endif; ?>
 
                 <form class="auth-form" action="index.php?page=inscription" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                     <label for="username">Pseudo</label>
-                    <input id="username" name="username" type="text" autocomplete="username" placeholder="Votre pseudo" required>
+                    <input id="username" name="pseudo" type="text" autocomplete="username" placeholder="Votre pseudo" value="<?= htmlspecialchars($formValues['pseudo'], ENT_QUOTES, 'UTF-8') ?>" minlength="2" maxlength="80" required>
 
                     <label for="email">Adresse e-mail</label>
-                    <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required>
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" value="<?= htmlspecialchars($formValues['email'], ENT_QUOTES, 'UTF-8') ?>" maxlength="190" required>
 
                     <label for="password">Mot de passe</label>
                     <input id="password" name="password" type="password" autocomplete="new-password" placeholder="8 caractères minimum" minlength="8" required>
+
+                    <label for="password-confirmation">Confirmer le mot de passe</label>
+                    <input id="password-confirmation" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Saisir à nouveau le mot de passe" minlength="8" required>
 
                     <button class="button button-green auth-submit" type="submit">Créer mon compte <span aria-hidden="true">→</span></button>
                 </form>

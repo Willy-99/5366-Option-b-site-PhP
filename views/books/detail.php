@@ -36,7 +36,7 @@ require __DIR__ . '/../partials/head.php';
                     <?php endif; ?>
                     <span><?= htmlspecialchars($livre->getSellerPseudo(), ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
-                <a class="button button-green seller-message-button" href="index.php?page=messagerie&amp;destinataire_id=<?= $livre->getOwnerId() ?>">Envoyer un message</a>
+                <a class="button button-green seller-message-button" href="index.php?page=messagerie&amp;destinataire_id=<?= $livre->getOwnerId() ?>&amp;livre_id=<?= $livre->getId() ?>">Envoyer un message</a>
             </div>
 
             <div class="cover cover-<?= htmlspecialchars($livre->getCoverColor(), ENT_QUOTES, 'UTF-8') ?> book-detail-cover">
