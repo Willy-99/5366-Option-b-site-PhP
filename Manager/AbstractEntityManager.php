@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 abstract class AbstractEntityManager
 {
     protected DBManager $db;

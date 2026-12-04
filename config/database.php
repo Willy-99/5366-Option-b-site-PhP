@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 $localConfigurationFile = __DIR__ . '/database.local.php';
 $localConfiguration = is_file($localConfigurationFile)
     ? require $localConfigurationFile

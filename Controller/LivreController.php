@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 final class LivreController
 {
     /** Affiche les quatre derniers livres sur la page d'accueil. */
@@ -33,8 +31,7 @@ final class LivreController
     /** Affiche le détail du livre demandé par son identifiant. */
     public function showDetailBook(): void
     {
-        $livreService = new LivreService();
-        $livre = $livreService->getLivreById($_GET['id'] ?? null);
+        $livre = Livre::GetById($_GET['id'] ?? null);
 
         if ($livre === null) {
             $this->showBookNotFound();
@@ -48,8 +45,7 @@ final class LivreController
     /** Affiche le formulaire de modification d'un livre existant. */
     public function editBook(): void
     {
-        $livreService = new LivreService();
-        $livre = $livreService->getLivreById($_GET['id'] ?? null);
+        $livre = Livre::GetById($_GET['id'] ?? null);
 
         if ($livre === null) {
             $this->showBookNotFound();

@@ -1,18 +1,14 @@
 <?php
 
-declare(strict_types=1);
-
 final class MessageService
 {
     private MessageManager $messageManager;
     private UserService $userService;
-    private LivreService $livreService;
 
     public function __construct()
     {
         $this->messageManager = new MessageManager();
         $this->userService = new UserService();
-        $this->livreService = new LivreService();
     }
 
     /** @return Conversation[] */
@@ -43,7 +39,7 @@ final class MessageService
         }
 
         $recipient = $this->userService->getUserById($recipientId);
-        $book = $this->livreService->getLivreById($bookId);
+        $book = Livre::GetById($bookId);
 
         if ($recipient === null || $book === null || $book->getOwnerId() !== $recipientId) {
             return null;

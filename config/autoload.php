@@ -1,14 +1,12 @@
 <?php
 
-declare(strict_types=1);
-
 $racine = dirname(__DIR__);
 $dossiersDeClasses = [
     $racine . '/Model/',
     $racine . '/Manager/',
     $racine . '/Service/',
-    $racine . '/src/Core/',
-    $racine . '/src/Controller/',
+    $racine . '/Core/',
+    $racine . '/Controller/',
 ];
 
 spl_autoload_register(static function (string $nomDeClasse) use ($dossiersDeClasses): void {

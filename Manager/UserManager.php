@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 final class UserManager extends AbstractEntityManager
 {
     public function create(User $user): User

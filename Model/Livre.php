@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 final class Livre extends AbstractEntity
 {
     private int $ownerId = -1;
@@ -16,6 +14,22 @@ final class Livre extends AbstractEntity
     private ?string $sellerCreatedAt = null;
     private int $sellerBookCount = 0;
     private bool $available = true;
+
+    /** Recherche un livre par son identifiant et retourne null si l'id est invalide ou absent. */
+    public static function GetById(mixed $identifiant): ?self
+    {
+        if (!is_int($identifiant) && !is_string($identifiant)) {
+            return null;
+        }
+
+        $id = filter_var($identifiant, FILTER_VALIDATE_INT);
+
+        if ($id === false || $id < 1) {
+            return null;
+        }
+
+        return (new LivreManager())->getLivreById($id);
+    }
 
     public function setOwnerId(int|string $ownerId): void
     {
