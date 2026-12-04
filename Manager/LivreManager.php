@@ -202,4 +202,19 @@ final class LivreManager extends AbstractEntityManager
 
         return $statement->rowCount() > 0;
     }
+
+    public function updateStatusForOwner(int $bookId, int $ownerId, string $status): bool
+    {
+        $statement = $this->db->query(
+            'UPDATE books SET status = :status, is_available = :is_available WHERE id = :id AND owner_id = :owner_id',
+            [
+                'status' => $status,
+                'is_available' => $status === 'available' ? 1 : 0,
+                'id' => $bookId,
+                'owner_id' => $ownerId,
+            ]
+        );
+
+        return $statement->rowCount() > 0;
+    }
 }

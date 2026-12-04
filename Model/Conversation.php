@@ -15,7 +15,10 @@ final class Conversation extends AbstractEntity
         $this->bookId = $bookId === null ? null : (int) $bookId;
     }
 
-    public function getBookId(): ?int { return $this->bookId; }
+    public function getBookId(): ?int
+    { 
+        return $this->bookId;
+    }
     public function setBookTitle(?string $bookTitle): void { $this->bookTitle = $bookTitle ?? ''; }
     public function getBookTitle(): string { return $this->bookTitle; }
     public function setOtherUserId(int|string $otherUserId): void { $this->otherUserId = (int) $otherUserId; }

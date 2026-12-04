@@ -4,12 +4,14 @@ final class AccountController
 {
     private UserService $userService;
     private LibraryService $libraryService;
+    private BookImageService $imageService;
     private CsrfService $csrfService;
 
     public function __construct()
     {
         $this->userService = new UserService();
         $this->libraryService = new LibraryService();
+        $this->imageService = new BookImageService();
         $this->csrfService = new CsrfService();
     }
 
@@ -106,6 +108,75 @@ final class AccountController
         $this->redirect('index.php?page=compte');
     }
 
+    public function changeAvailability(): void
+    {
+        $user = $this->getAuthenticatedUser();
+
+        if ($user === null) {
+            $this->redirect('index.php?page=connexion');
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+            || !$this->csrfService->isValid($_POST['csrf_token'] ?? null)
+        ) {
+            http_response_code(403);
+            (new View('Action refusée - TomTroc'))->render('errors/forbidden');
+            return;
+        }
+
+        $bookId = $this->positiveInt($_POST['book_id'] ?? null);
+        $status = isset($_POST['status']) && is_string($_POST['status']) ? $_POST['status'] : '';
+        $updated = $bookId !== null
+            && in_array($status, ['available', 'unavailable'], true)
+            && $this->libraryService->updateBookStatus($user->getId(), $bookId, $status);
+
+        $_SESSION['flash_message'] = $updated
+            ? ($status === 'available' ? 'Le livre est maintenant disponible.' : 'Le livre est maintenant non disponible.')
+            : 'Le statut de ce livre n’a pas pu être modifié.';
+        $_SESSION['flash_type'] = $updated ? 'success' : 'error';
+
+        $this->redirect('index.php?page=compte');
+    }
+
+    public function updateAvatar(): void
+    {
+        $user = $this->getAuthenticatedUser();
+
+        if ($user === null) {
+            $this->redirect('index.php?page=connexion');
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+            || !$this->csrfService->isValid($_POST['csrf_token'] ?? null)
+        ) {
+            http_response_code(403);
+            (new View('Action refusée - TomTroc'))->render('errors/forbidden');
+            return;
+        }
+
+        $image = $this->imageService->store($_FILES['avatar'] ?? [], 'avatars');
+
+        if ($image['error'] !== null || $image['path'] === null) {
+            $_SESSION['flash_message'] = $image['error'] ?? 'Choisis une image pour ta photo de profil.';
+            $_SESSION['flash_type'] = 'error';
+            $this->redirect('index.php?page=compte');
+        }
+
+        $updatedUser = $this->userService->updateAvatar($user->getId(), $image['path']);
+
+        if ($updatedUser === null) {
+            $this->imageService->deleteUploadedImage($image['path']);
+            $_SESSION['flash_message'] = 'La photo de profil n’a pas pu être mise à jour.';
+            $_SESSION['flash_type'] = 'error';
+        } else {
+            $this->imageService->deleteUploadedImage($user->getAvatarPath());
+            $_SESSION['flash_message'] = 'La photo de profil a été mise à jour.';
+            $_SESSION['flash_type'] = 'success';
+        }
+
+        $this->redirect('index.php?page=compte');
+    }
+
     public function deleteAccount(): void
     {
         $user = $this->getAuthenticatedUser();
@@ -138,7 +209,9 @@ final class AccountController
         $flashMessage = isset($_SESSION['flash_message']) && is_string($_SESSION['flash_message'])
             ? $_SESSION['flash_message']
             : null;
+        $flashClass = ($_SESSION['flash_type'] ?? 'success') === 'error' ? 'form-error-message' : 'form-success';
         unset($_SESSION['flash_message']);
+        unset($_SESSION['flash_type']);
 
         $view = new View('Mon compte - TomTroc', 'compte');
         $view->render('account/profile', [
@@ -151,6 +224,7 @@ final class AccountController
             'bookStatusOptions' => $this->libraryService->getStatusOptions(),
             'csrfToken' => $this->csrfService->getToken(),
             'flashMessage' => $flashMessage,
+            'flashClass' => $flashClass,
         ]);
     }
 
