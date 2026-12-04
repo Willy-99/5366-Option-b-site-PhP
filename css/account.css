@@ -17,18 +17,20 @@
 .account-library-label { margin: 0 0 5px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 8px; font-weight: 600; text-transform: uppercase; }
 .account-library-count { margin: 0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 13px; }
 .account-personal-card { padding: 52px 55px; }
-.account-personal-card h2 { margin: 0 0 35px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 400; }
-.account-personal-form { display: flex; flex-direction: column; }
+.account-personal-card h2 { margin: 0 0 12px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 400; }
+.account-personal-form { width: 322px; max-width: 100%; margin-left: 60px; display: flex; flex-direction: column; }
 .account-personal-form label { margin: 0 0 9px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
-.account-personal-form input { width: 100%; height: 50px; margin-bottom: 25px; padding: 0 16px; border: 1px solid #d9e0dc; border-radius: 3px; background: #fff; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; }
+.account-personal-form input { width: 100%; height: 50px; margin-bottom: 34px; padding: 0 16px; border: 1px solid #f0f0f0; border-radius: 6px; background: #edf2f6; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; }
+.account-personal-form input:last-of-type { margin-bottom: 28px; }
 .account-personal-form input:focus { outline: 2px solid rgba(0, 172, 102, .2); border-color: var(--green); }
 .account-personal-form input::placeholder { color: var(--dark-grey); opacity: 1; }
+.account-personal-form .account-save-button { width: 150px; height: 63px; min-height: 63px; align-self: flex-start; margin-top: 4px; padding: 0; border: 1px solid var(--green); background: var(--light-grey); color: var(--green-dark); }
+.account-personal-form .account-save-button:hover { border-color: var(--green); background: var(--green); color: #fff; }
 .account-save-button { width: 100%; min-height: 56px; margin-top: 4px; padding: 16px 25px; border: 0; font-family: 'Inter', Arial, sans-serif; font-size: 13px; cursor: pointer; }
 .account-flash { margin: 0 auto 18px; width: min(1135px, 100%); }
 .form-error-message { margin: 0 auto 18px; padding: 12px 15px; border-left: 3px solid #c56d6d; background: #fbefef; color: #7b2d2d; font-size: 12px; }
-.account-library-card { width: 100%; min-height: 579px; margin-top: 40px; padding: 34px 32px; border-radius: 20px; background: #fff; box-shadow: 0 12px 40px rgba(23, 51, 46, .04); }
-.library-heading { margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.library-heading .eyebrow { margin-bottom: 7px; }
+.account-library-card { width: 100%; min-height: 579px; margin-top: 40px; padding: 34px 0; border-radius: 20px; background: #fff; box-shadow: 0 12px 40px rgba(23, 51, 46, .04); }
+.library-heading { margin: 0 32px 22px; display: flex; align-items: center; }
 .library-heading h2, .account-add-book-card h2 { margin: 0; color: var(--dark-grey); font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 400; }
 .add-book-button { min-height: 44px; padding: 12px 18px; border: 0; font-family: 'Inter', Arial, sans-serif; font-size: 11px; }
 .library-errors { margin-bottom: 15px; }
@@ -36,6 +38,7 @@
 .library-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: 'Inter', Arial, sans-serif; }
 .library-table th { height: 47px; padding: 0 10px; background: #f6f7f6; color: var(--dark-grey); font-size: 9px; font-weight: 600; text-align: left; text-transform: uppercase; }
 .library-table td { min-height: 70px; padding: 10px; color: var(--dark-grey); font-size: 10px; vertical-align: middle; }
+.library-table tbody tr { height: 130px; }
 .library-table tbody tr:nth-child(even) { background: #edf2f6; }
 .library-table tbody tr:nth-child(odd) { background: #fff; }
 .library-table th:nth-child(1), .library-table td:nth-child(1) { width: 9%; }
@@ -48,7 +51,7 @@
 .library-book-photo-fallback { display: grid; place-items: center; background: #e8eee8; color: var(--grey); font-size: 16px; }
 .library-book-title { color: var(--dark-grey); font-weight: 600; }
 .library-book-title:hover { color: var(--green-dark); text-decoration: underline; }
-.library-book-description { max-width: 230px; max-height: 44px; margin: 0; overflow: hidden; color: var(--muted); line-height: 1.45; }
+.library-book-description { width: 128px; height: 62px; margin: 0; overflow: hidden; border: 0; color: var(--muted); font-style: italic; line-height: 1.45; }
 .availability-actions { display: flex; flex-wrap: wrap; gap: 5px; }
 .availability-actions form, .library-row-actions form { margin: 0; }
 .availability-button { min-height: 25px; padding: 5px 9px; border: 0; border-radius: 29.58px; color: #fff; font: inherit; font-size: 8px; cursor: pointer; opacity: .7; }
@@ -77,30 +80,22 @@
 
 @media (max-width: 900px) {
     .account-main { padding-top: 55px; }
-@media (max-width: 900px) {
-    .account-main { padding-top: 55px; }
     .account-layout { grid-template-columns: minmax(0, 1fr); }
     .account-card { min-height: auto; }
     .account-identity-card { padding: 32px 22px; }
     .account-divider { margin: 22px 0; }
     .account-personal-card { padding: 34px 28px; }
-    .account-card { min-height: auto; }
-    .account-identity-card { padding: 32px 22px; }
-    .account-divider { margin: 22px 0; }
-    .account-personal-card { padding: 34px 28px; }
+    .account-personal-card h2 { margin-bottom: 35px; }
+    .account-personal-form { width: 100%; margin-left: 0; }
 }
 
 @media (max-width: 700px) {
     .account-main { width: 92%; padding: 30px 0 46px; }
     .account-layout { gap: 16px; }
-    .account-library-card { min-height: auto; margin-top: 20px; padding: 24px 16px; }
+    .account-library-card { min-height: auto; margin-top: 20px; padding: 24px 0; }
+    .library-heading { margin-right: 16px; margin-left: 16px; }
+    .library-errors { margin-right: 16px; margin-left: 16px; }
     .library-table { min-width: 900px; }
     .account-add-book-card { padding: 24px 18px; }
     .book-form-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .account-layout { gap: 16px; }
-    .account-library-card { min-height: auto; margin-top: 20px; padding: 24px 16px; }
-    .library-table { min-width: 900px; }
-    .account-add-book-card { padding: 24px 18px; }
-    .book-form-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-}
 }

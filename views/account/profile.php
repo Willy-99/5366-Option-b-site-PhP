@@ -89,11 +89,7 @@ require __DIR__ . '/../partials/head.php';
 
         <section class="library-card account-library-card" aria-labelledby="my-library-title">
             <div class="library-heading">
-                <div>
-                    <p class="eyebrow">Vos livres</p>
-                    <h2 id="my-library-title">Ma bibliothèque</h2>
-                </div>
-                <a class="button button-green add-book-button" href="#add-book-form">Ajouter un livre <span aria-hidden="true">+</span></a>
+                <h2 id="my-library-title">Ma bibliothèque</h2>
             </div>
 
             <?php if ($bookErrors !== []): ?>
