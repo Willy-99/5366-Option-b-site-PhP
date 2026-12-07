@@ -87,10 +87,7 @@ require __DIR__ . '/../partials/head.php';
             </section>
         </div>
 
-        <section class="library-card account-library-card" aria-labelledby="my-library-title">
-            <div class="library-heading">
-                <h2 id="my-library-title">Ma bibliothèque</h2>
-            </div>
+        <section class="library-card account-library-card" aria-label="Bibliothèque de l’utilisateur">
 
             <?php if ($bookErrors !== []): ?>
                 <ul class="form-errors library-errors" role="alert">
@@ -114,7 +111,7 @@ require __DIR__ . '/../partials/head.php';
                     </thead>
                     <tbody>
                         <?php if ($books === []): ?>
-                            <tr><td class="library-empty" colspan="6">Ta bibliothèque est vide. Ajoute ton premier livre dans le formulaire ci-dessous.</td></tr>
+                            <tr><td class="library-empty" colspan="6">Ta bibliothèque est vide.</td></tr>
                         <?php else: ?>
                             <?php foreach ($books as $book): ?>
                                 <tr>
@@ -129,16 +126,12 @@ require __DIR__ . '/../partials/head.php';
                                     <td><?= htmlspecialchars($book->getAuthor(), ENT_QUOTES, 'UTF-8') ?></td>
                                     <td><p class="library-book-description"><?= htmlspecialchars($book->getDescription() ?: '—', ENT_QUOTES, 'UTF-8') ?></p></td>
                                     <td>
+                                        <?php $isBookAvailable = $book->getStatus() === 'available'; ?>
                                         <div class="availability-actions">
                                             <form action="index.php?page=changer-disponibilite" method="post">
                                                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                                                 <input type="hidden" name="book_id" value="<?= $book->getId() ?>">
-                                                <button class="availability-button availability-available <?= $book->getStatus() === 'available' ? 'is-selected' : '' ?>" name="status" value="available" type="submit">Disponible</button>
-                                            </form>
-                                            <form action="index.php?page=changer-disponibilite" method="post">
-                                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
-                                                <input type="hidden" name="book_id" value="<?= $book->getId() ?>">
-                                                <button class="availability-button availability-unavailable <?= $book->getStatus() !== 'available' ? 'is-selected' : '' ?>" name="status" value="unavailable" type="submit">Non dispo.</button>
+                                                <button class="availability-button <?= $isBookAvailable ? 'availability-available' : 'availability-unavailable' ?>" name="status" value="<?= $isBookAvailable ? 'unavailable' : 'available' ?>" type="submit" aria-label="<?= $isBookAvailable ? 'Marquer ce livre non disponible' : 'Rendre ce livre disponible' ?>" title="<?= $isBookAvailable ? 'Cliquer pour marquer ce livre non disponible' : 'Cliquer pour le rendre disponible' ?>"><?= $isBookAvailable ? 'Disponible' : 'Non dispo.' ?></button>
                                             </form>
                                         </div>
                                     </td>
@@ -160,35 +153,6 @@ require __DIR__ . '/../partials/head.php';
             </div>
         </section>
 
-        <section class="account-card account-add-book-card" id="add-book-form" aria-labelledby="add-book-title">
-            <p class="eyebrow">Nouvelle histoire à partager</p>
-            <h2 id="add-book-title">Ajouter un livre à ma bibliothèque</h2>
-            <form class="account-book-form" action="index.php?page=ajouter-livre" method="post" enctype="multipart/form-data">
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
-                <div class="book-form-grid">
-                    <div>
-                        <label for="new-book-title">Titre</label>
-                        <input id="new-book-title" name="title" type="text" maxlength="180" value="<?= htmlspecialchars($bookValues['title'], ENT_QUOTES, 'UTF-8') ?>" required>
-                    </div>
-                    <div>
-                        <label for="new-book-author">Auteur</label>
-                        <input id="new-book-author" name="author" type="text" maxlength="160" value="<?= htmlspecialchars($bookValues['author'], ENT_QUOTES, 'UTF-8') ?>" required>
-                    </div>
-                </div>
-                <label for="new-book-image">Image du livre</label>
-                <input id="new-book-image" name="image" type="file" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp">
-                <p class="field-help">JPG, PNG, GIF ou WebP, 5 Mo maximum.</p>
-                <label for="new-book-description">Description</label>
-                <textarea id="new-book-description" name="description" rows="5" maxlength="16000" placeholder="Présente ce livre et raconte ce qui le rend spécial…"><?= htmlspecialchars($bookValues['description'], ENT_QUOTES, 'UTF-8') ?></textarea>
-                <label for="new-book-status">Disponibilité</label>
-                <select id="new-book-status" name="status">
-                    <?php foreach ($bookStatusOptions as $status => $label): ?>
-                        <option value="<?= htmlspecialchars($status, ENT_QUOTES, 'UTF-8') ?>" <?= $bookValues['status'] === $status ? 'selected' : '' ?>><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></option>
-                    <?php endforeach; ?>
-                </select>
-                <button class="button button-green account-save-button" type="submit">Ajouter à ma bibliothèque</button>
-            </form>
-        </section>
     </main>
 
     <?php require __DIR__ . '/../partials/footer.php'; ?>
