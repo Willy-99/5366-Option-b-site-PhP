@@ -55,9 +55,6 @@ require __DIR__ . '/partials/head.php';
                     <?php endforeach; ?>
                 <?php endif; ?>
             </div>
-            <div class="catalogue-actions">
-                <a class="button button-green" href="index.php?page=livres">Voir tous les livres</a>
-            </div>
         </section>
 
         <section class="how-it-works" id="fonctionnement" aria-labelledby="how-title">
