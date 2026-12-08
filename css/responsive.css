@@ -42,6 +42,12 @@
     .steps { grid-template-columns: 1fr; }
     .values-section { padding: 0 0 70px; }
     .values-banner { height: 190px; margin-bottom: 42px; }
+    .values-article { width: 84%; max-width: 392px; margin: 0 auto; }
+    .values-article h2 { max-width: 100%; font-size: 28px; }
+    .values-copy { width: 100%; height: auto; }
+    .values-article > .values-signature { width: 100%; height: auto; min-height: 84px; display: flex; align-items: flex-start; justify-content: space-between; margin-top: 24px; }
+    .values-signature span { position: static; width: auto; height: auto; }
+    .values-signature img { position: static; width: 90px; height: auto; }
     .site-footer { height: auto; min-height: 61px; justify-content: center; padding: 18px 20px; }
     .footer-content { justify-content: center; flex-wrap: wrap; gap: 14px 22px; }
 }

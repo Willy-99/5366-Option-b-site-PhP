@@ -84,9 +84,11 @@ require __DIR__ . '/partials/head.php';
             </figure>
             <article class="section-wrap values-article">
                 <h2 id="values-title">Nos valeurs</h2>
-                <p>Chez Tom Troc, nous mettons l'accent sur le partage, la découverte et la communauté. Nos valeurs sont ancrées dans notre passion pour les livres et notre désir de créer des liens entre les lecteurs. Nous croyons en la puissance des histoires pour rassembler les gens et inspirer des conversations enrichissantes.</p>
-                <p class="values-highlight">Notre association a été fondée avec une conviction profonde : chaque livre mérite d'être lu et partagé.</p>
-                <p>Nous sommes passionnés par la création d'une plateforme conviviale qui permet aux lecteurs de se connecter, de partager leurs découvertes littéraires et d'échanger des livres qui attendent patiemment sur les étagères.</p>
+                <div class="values-copy">
+                    <p>Chez Tom Troc, nous mettons l'accent sur le partage, la découverte et la communauté. Nos valeurs sont ancrées dans notre passion pour les livres et notre désir de créer des liens entre les lecteurs. Nous croyons en la puissance des histoires pour rassembler les gens et inspirer des conversations enrichissantes.</p>
+                    <p class="values-highlight">Notre association a été fondée avec une conviction profonde : chaque livre mérite d'être lu et partagé.</p>
+                    <p>Nous sommes passionnés par la création d'une plateforme conviviale qui permet aux lecteurs de se connecter, de partager leurs découvertes littéraires et d'échanger des livres qui attendent patiemment sur les étagères.</p>
+                </div>
                 <p class="values-signature"><span>L'équipe de Tom Troc</span><img src="public/images/green-heart.svg" alt="" aria-hidden="true"></p>
             </article>
         </section>

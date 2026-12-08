@@ -63,11 +63,13 @@
 .values-section { padding: 0 0 92px; background: var(--white); }
 .values-banner { width: 100%; aspect-ratio: 1440 / 230; margin: 0 0 82px; overflow: hidden; background: #d9e1d8; }
 .values-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.values-article { max-width: 360px; text-align: center; }
-.values-article h2 { margin-bottom: 24px; }
-.values-article > p:not(.values-signature):not(.values-highlight) { margin: 0 auto 18px; color: #52645d; font-size: 16px; line-height: 1.85; text-align: justify; hyphens: auto; }
-.values-article > .values-highlight { max-width: 690px; margin: 28px auto; padding: 20px 24px; border-top: 1px solid #dce4da; border-bottom: 1px solid #dce4da; color: var(--green-dark); font-family: var(--serif); font-size: 19px; line-height: 1.6; text-align: center; }
-.values-article > .values-signature { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 30px 0 0; color: var(--green-dark); font-family: var(--serif); font-size: 20px; font-style: italic; }
-.values-signature img { display: block; width: 29px; height: 29px; object-fit: contain; }
+.values-article { width: 392px; max-width: 392px; margin-left: calc(50% - 178px); text-align: left; }
+.values-article h2 { width: 165px; height: 43px; margin: 0 0 29px; display: flex; align-items: center; color: #000; font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 400; line-height: 43px; }
+.values-copy { width: 392px; min-height: 304px; height: auto; }
+.values-article .values-copy > p { max-width: 100%; margin: 0; padding: 0; border: 0; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 18px; font-weight: 300; line-height: 1; text-align: justify; hyphens: auto; }
+.values-article .values-copy > p.values-highlight { margin-block: calc(.2em + .8mm); line-height: 1; }
+.values-article > .values-signature { position: relative; display: block; width: 462px; height: 102px; margin: 25px 0 0; color: var(--green-dark); }
+.values-signature span { position: absolute; top: 14px; left: 0; width: 103px; height: 15px; font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-style: italic; font-weight: 400; line-height: 15px; white-space: nowrap; }
+.values-signature img { position: absolute; top: 0; left: 342px; display: block; width: 120px; height: 102px; object-fit: contain; }
 
 
