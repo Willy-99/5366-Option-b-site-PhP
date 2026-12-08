@@ -4,12 +4,19 @@
         <span>TomTroc</span>
     </a>
 
-    <nav class="main-nav" aria-label="Navigation principale">
-        <a class="<?= $currentPage === 'accueil' ? 'is-current' : '' ?>" href="index.php" <?= $currentPage === 'accueil' ? 'aria-current="page"' : '' ?>>Accueil</a>
-        <a class="<?= $currentPage === 'livres' ? 'is-current' : '' ?>" href="index.php?page=livres" <?= $currentPage === 'livres' ? 'aria-current="page"' : '' ?>>Nos livres à l’échange</a>
-    </nav>
+    <button class="mobile-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="header-menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+    </button>
 
-    <div class="header-actions">
+    <div class="header-menu" id="header-menu">
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a class="<?= $currentPage === 'accueil' ? 'is-current' : '' ?>" href="index.php" <?= $currentPage === 'accueil' ? 'aria-current="page"' : '' ?>>Accueil</a>
+            <a class="<?= $currentPage === 'livres' ? 'is-current' : '' ?>" href="index.php?page=livres" <?= $currentPage === 'livres' ? 'aria-current="page"' : '' ?>>Nos livres à l’échange</a>
+        </nav>
+
+        <div class="header-actions">
         <a class="header-login" href="index.php?page=messagerie">
 	<svg class="header-icon message-icon"
         width="15"
@@ -51,5 +58,30 @@
         <?php else: ?>
             <a class="header-link" href="index.php?page=connexion">Connexion</a>
         <?php endif; ?>
+        </div>
     </div>
 </header>
+
+<script>
+    (() => {
+        const header = document.querySelector('.site-header');
+        const menuToggle = header?.querySelector('.mobile-menu-toggle');
+
+        if (!header || !menuToggle) return;
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', String(!isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Ouvrir le menu' : 'Fermer le menu');
+            header.classList.toggle('is-menu-open', !isOpen);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
+                header.classList.remove('is-menu-open');
+            }
+        });
+    })();
+</script>

@@ -9,15 +9,15 @@ require __DIR__ . '/partials/head.php';
 
     <main>
         <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-art hero-photo">
+                <img src="public/images/home-bookshop-hamza.png" alt="Un homme lit devant une librairie remplie de livres d’occasion">
+                <span class="image-credit">Hamza</span>
+            </div>
+
             <div class="hero-copy">
                 <h1 id="hero-title">Rejoignez nos lecteurs passionnés</h1>
                 <p class="hero-intro">Donnez une nouvelle vie à vos livres en les échangeant avec d'autres amoureux de la lecture. Nous croyons en la magie du partage de connaissances et d'histoires à travers les livres.</p>
                 <a class="button button-green" href="index.php?page=livres">Découvrir</a>
-            </div>
-
-            <div class="hero-art hero-photo">
-                <img src="public/images/home-bookshop-hamza.png" alt="Un homme lit devant une librairie remplie de livres d’occasion">
-                <span class="image-credit">Hamza</span>
             </div>
         </section>
 
