@@ -49,7 +49,7 @@
     .how-it-works { padding: 62px 0; }
     .steps { grid-template-columns: 1fr; }
     .values-section { padding: 0 0 70px; }
-    .values-banner { height: 190px; margin-bottom: 42px; }
+    .values-banner { width: min(375px, 100%); height: 425px; aspect-ratio: auto; margin: 0 auto 42px; }
     .values-article { width: 84%; max-width: 392px; margin: 0 auto; }
     .values-article h2 { max-width: 100%; font-size: 28px; }
     .values-copy { width: 100%; height: auto; }
