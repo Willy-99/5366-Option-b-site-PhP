@@ -50,13 +50,18 @@
     .steps { grid-template-columns: 1fr; }
     .values-section { padding: 0 0 70px; }
     .values-banner { width: min(375px, 100%); height: 425px; aspect-ratio: auto; margin: 0 auto 42px; }
+    .values-banner img { object-position: center; }
     .values-article { width: 84%; max-width: 392px; margin: 0 auto; }
     .values-article h2 { max-width: 100%; font-size: 28px; }
     .values-copy { width: 100%; height: auto; }
-    .values-article > .values-signature { width: 100%; height: auto; min-height: 84px; display: flex; align-items: flex-start; justify-content: space-between; margin-top: 24px; }
-    .values-signature span { position: static; width: auto; height: auto; }
-    .values-signature img { position: static; width: 90px; height: auto; }
-    .site-footer { height: auto; min-height: 61px; justify-content: center; padding: 18px 20px; }
-    .footer-content { justify-content: center; flex-wrap: wrap; gap: 14px 22px; }
+    .values-article > .values-signature { width: 100%; height: auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; margin-top: 24px; }
+    .values-signature span { position: static; align-self: flex-start; width: 103px; height: 15px; text-align: left; }
+    .values-signature img { position: static; width: 120px; height: 102px; }
+    .site-footer { height: auto; min-height: 61px; justify-content: center; padding: 24px 20px; }
+    .footer-content { width: max-content; margin: 0 auto; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; }
+    .footer-policy { margin-left: 0; }
+    .footer-legal { margin-left: 12px; }
+    .footer-copyright { margin-left: 24px; }
+    .footer-logo { margin-left: 36px; }
 }
 
