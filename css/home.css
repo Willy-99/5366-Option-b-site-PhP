@@ -71,7 +71,7 @@
 .values-article h2 { width: 165px; height: 43px; margin: 0 0 29px; display: flex; align-items: center; color: #000; font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 400; line-height: 43px; }
 .values-copy { width: 392px; min-height: 304px; height: auto; }
 .values-article .values-copy > p { max-width: 100%; margin: 0; padding: 0; border: 0; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 18px; font-weight: 300; line-height: 1; text-align: justify; hyphens: auto; }
-.values-article .values-copy > p.values-highlight { margin-block: calc(.2em + .8mm); line-height: 1; }
+.values-article .values-copy > p.values-highlight { margin-block: 1.2em; line-height: 1; }
 .values-article > .values-signature { position: relative; display: block; width: 462px; height: 102px; margin: 25px 0 0; color: var(--green-dark); }
 .values-signature span { position: absolute; top: 14px; left: 0; width: 103px; height: 15px; font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-style: italic; font-weight: 400; line-height: 15px; white-space: nowrap; }
 .values-signature img { position: absolute; top: 0; left: 342px; display: block; width: 120px; height: 102px; object-fit: contain; }

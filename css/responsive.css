@@ -54,7 +54,7 @@
     .values-article { width: 84%; max-width: 392px; margin: 0 auto; }
     .values-article h2 { max-width: 100%; font-size: 28px; }
     .values-copy { width: 100%; height: auto; }
-    .values-article > .values-signature { width: 100%; height: auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; margin-top: 24px; }
+    .values-article > .values-signature { width: 100%; height: auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 20px; margin-top: 24px; }
     .values-signature span { position: static; align-self: flex-start; width: 103px; height: 15px; text-align: left; }
     .values-signature img { position: static; width: 120px; height: 102px; }
     .site-footer { height: auto; min-height: 61px; justify-content: center; padding: 24px 20px; }
