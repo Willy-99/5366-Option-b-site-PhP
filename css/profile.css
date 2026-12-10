@@ -64,12 +64,13 @@
 .public-profile-table th:nth-child(1), .public-profile-table td:nth-child(1) { width: 14%; }
 .public-profile-table th:nth-child(2), .public-profile-table td:nth-child(2) { width: 20%; }
 .public-profile-table th:nth-child(3), .public-profile-table td:nth-child(3) { width: 20%; }
-.public-profile-table th:nth-child(4), .public-profile-table td:nth-child(4) { width: 46%; }
+.public-profile-table th:nth-child(4), .public-profile-table td:nth-child(4) { width: 128px; }
+.public-profile-table td:nth-child(4) { padding-right: 0; padding-left: 0; }
 .public-profile-table-image { display: block; width: 78px; height: 78px; object-fit: cover; }
 .public-profile-table-image-fallback { display: grid; place-items: center; background: #e8eee8; color: var(--grey); font-size: 16px; }
 .public-profile-table-title { color: var(--dark-grey); font-weight: 600; }
 .public-profile-table-title:hover { color: var(--green-dark); text-decoration: underline; }
-.public-profile-table-description { display: -webkit-box; width: 100%; max-height: 62px; margin: 0; overflow: hidden; color: var(--muted); font-style: italic; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.public-profile-table-description { display: -webkit-box; width: 128px; max-width: 100%; max-height: 62px; margin: 0; overflow: hidden; color: var(--muted); font-style: italic; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 
 @media (max-width: 700px) {
     .public-profile-desktop-library { display: none; }

@@ -104,3 +104,39 @@
     .library-empty-row { display: block !important; width: 100% !important; height: auto !important; min-height: 0; margin: 0; padding: 0; background: transparent !important; }
     .library-empty-row .library-empty { display: block; width: min(333px, 100%); height: 120px; margin: 0 auto; }
 }
+
+.book-edit-page { box-sizing: border-box; width: 100%; flex: 1; padding: 78px 0 70px; }
+.book-edit-back-link { display: block; width: min(1141px, 100%); margin: 0 auto 12px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-weight: 300; line-height: 19px; text-decoration: none; }
+.book-edit-back-link:hover { text-decoration: underline; }
+.book-edit-page-title { width: min(1141px, 100%); margin: 0 auto 20px; color: #000000; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 400; line-height: 32px; text-align: left; }
+.book-edit-card { box-sizing: border-box; display: flex; flex-direction: column; width: min(1141px, 100%); height: 941px; min-height: 0; margin: 0 auto; padding: 57px 55px 58px; border-radius: 20px; background: #FFFFFF; }
+.book-edit-errors { width: 100%; margin: 0 0 16px; }
+.book-edit-form { box-sizing: border-box; display: grid; grid-template-columns: 488px 442px; grid-template-rows: 826px; align-items: start; column-gap: 100px; width: 100%; height: 826px; margin: 0; }
+.book-edit-form > input[type="hidden"] { display: none; }
+.book-edit-fields { grid-column: 2; grid-row: 1; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; width: 442px; max-width: 100%; height: 826px; }
+.book-edit-field { box-sizing: border-box; display: flex; flex-direction: column; width: 435px; max-width: 100%; height: 77px; }
+.book-edit-field label { display: block; box-sizing: border-box; width: 100%; height: 27px; margin: 0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 17px; text-align: left; }
+.book-edit-field input, .book-edit-field select { box-sizing: border-box; width: 100%; height: 50px; flex: 0 0 50px; margin: 0; padding: 0 14px; border: 1px solid #d7ded8; border-radius: 6px; outline: none; background: #F0F0F0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; }
+.book-edit-field input:focus, .book-edit-field select:focus, .book-edit-field textarea:focus { border-color: var(--green); outline: 2px solid rgba(0, 172, 102, .16); }
+.book-edit-comment-field { height: 383px; }
+.book-edit-field textarea { box-sizing: border-box; width: 100%; height: 356px; flex: 0 0 356px; margin: 0; padding: 12px 14px; resize: none; border: 1px solid #d7ded8; border-radius: 6px; outline: none; background: #F0F0F0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; line-height: 1.5; }
+.book-edit-submit { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 322px; height: 63px; min-height: 63px; margin: 0; padding: 0 20px; border: 0; border-radius: 10px; font-family: 'Inter', Arial, sans-serif; font-size: 14px; cursor: pointer; }
+.book-edit-photo-panel { grid-column: 1; grid-row: 1; align-self: start; box-sizing: border-box; display: flex; flex-direction: column; width: 488px; max-width: 100%; padding: 0 0 40px; }
+.book-edit-photo-label { margin: 0 0 12px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
+.current-book-image { box-sizing: border-box; display: block; width: 100%; height: 488px; min-height: 0; flex: 0 0 488px; margin: 0; object-fit: cover; background: #FAF9F7; }
+.book-edit-photo-empty { box-sizing: border-box; display: grid; height: 488px; flex: 0 0 488px; place-items: center; background: #FAF9F7; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; }
+.book-edit-photo-link { align-self: flex-end; margin-top: 12px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 900px) {
+    .book-edit-page { padding: 55px 0 50px; }
+    .book-edit-back-link, .book-edit-page-title { width: min(335px, calc(100% - 40px)); }
+    .book-edit-page-title { margin-bottom: 20px; }
+    .book-edit-card { width: min(375px, 100%); height: 1413px; margin: 0 auto; padding: 22px 20px; border-radius: 20px; background: #FFFFFF; }
+    .book-edit-form { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 30px; width: 100%; height: auto; }
+    .book-edit-fields { grid-column: 1; grid-row: 2; width: 100%; height: auto; gap: 22px; }
+    .book-edit-field { width: 100%; }
+    .book-edit-comment-field { height: 383px; }
+    .book-edit-submit { width: min(335px, 100%); align-self: center; margin-inline: auto; }
+    .book-edit-photo-panel { grid-column: 1; grid-row: 1; width: min(488px, 100%); height: auto; margin: 0 auto; padding-right: 0; padding-left: 0; }
+    .book-edit-photo-panel .current-book-image, .book-edit-photo-empty { width: 100%; height: auto; aspect-ratio: 1; flex: 0 0 auto; }
+}
