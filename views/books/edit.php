@@ -7,11 +7,12 @@ require __DIR__ . '/../partials/head.php';
 <body class="account-page">
     <?php require __DIR__ . '/../partials/header.php'; ?>
 
-    <main class="book-edit-page">
-        <a class="book-edit-back-link" href="index.php?page=compte">← Retour</a>
-        <h1 class="book-edit-page-title">Modifier les informations</h1>
+    <main class="book-edit-page section-wrap">
+        <a class="text-link" href="index.php?page=compte">← retour</a>
+        <section class="account-card book-edit-card" aria-labelledby="edit-book-title">
+            <p class="eyebrow">Ma bibliothèque</p>
+            <h1 id="edit-book-title">Modifier un livre</h1>
 
-        <section class="account-card book-edit-card" aria-label="Modifier les informations du livre">
             <?php if ($errors !== []): ?>
                 <ul class="form-errors book-edit-errors" role="alert">
                     <?php foreach ($errors as $error): ?>
