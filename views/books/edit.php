@@ -8,7 +8,7 @@ require __DIR__ . '/../partials/head.php';
     <?php require __DIR__ . '/../partials/header.php'; ?>
 
     <main class="book-edit-page section-wrap">
-        <a class="text-link" href="index.php?page=compte">← Retour à ma bibliothèque</a>
+        <a class="text-link" href="index.php?page=compte">← retour</a>
         <section class="account-card book-edit-card" aria-labelledby="edit-book-title">
             <p class="eyebrow">Ma bibliothèque</p>
             <h1 id="edit-book-title">Modifier un livre</h1>
