@@ -59,10 +59,7 @@
     .values-signature span { position: static; align-self: flex-start; width: 103px; height: 15px; text-align: left; }
     .values-signature img { position: static; width: 120px; height: 102px; }
     .site-footer { height: auto; min-height: 61px; justify-content: center; padding: 24px 20px; }
-    .footer-content { width: max-content; margin: 0 auto; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; }
-    .footer-policy { margin-left: 0; }
-    .footer-legal { margin-left: 12px; }
-    .footer-copyright { margin-left: 24px; }
-    .footer-logo { margin-left: 36px; }
+    .footer-content { width: max-content; margin: 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+    .footer-policy, .footer-legal, .footer-copyright, .footer-logo { margin-left: 0; }
 }
 

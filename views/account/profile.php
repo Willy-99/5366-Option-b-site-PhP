@@ -111,7 +111,7 @@ require __DIR__ . '/../partials/head.php';
                     </thead>
                     <tbody>
                         <?php if ($books === []): ?>
-                            <tr><td class="library-empty" colspan="6">Ta bibliothèque est vide.</td></tr>
+                            <tr class="library-empty-row"><td class="library-empty" colspan="6">Ta bibliothèque est vide.</td></tr>
                         <?php else: ?>
                             <?php foreach ($books as $book): ?>
                                 <tr>

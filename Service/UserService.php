@@ -18,15 +18,11 @@ final class UserService
         $pseudo = trim($this->formString($data, 'pseudo'));
         $email = strtolower(trim($this->formString($data, 'email')));
         $password = $this->formString($data, 'password');
-        $passwordConfirmation = $this->formString($data, 'password_confirmation');
+
         $errors = $this->validateIdentity($pseudo, $email);
 
         if ($this->passwordLength($password) < 8) {
             $errors[] = 'Le mot de passe doit contenir au moins 8 caractères.';
-        }
-
-        if ($password !== $passwordConfirmation) {
-            $errors[] = 'Les deux mots de passe ne correspondent pas.';
         }
 
         if ($pseudo !== '' && $this->userManager->pseudoExists($pseudo)) {

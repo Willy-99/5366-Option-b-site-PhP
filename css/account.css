@@ -24,7 +24,7 @@
 .account-personal-form input:last-of-type { margin-bottom: 28px; }
 .account-personal-form input:focus { outline: 2px solid rgba(0, 172, 102, .2); border-color: var(--green); }
 .account-personal-form input::placeholder { color: var(--dark-grey); opacity: 1; }
-.account-personal-form .account-save-button { width: 150px; height: 63px; min-height: 63px; align-self: flex-start; margin-top: 4px; padding: 0; border: 1px solid var(--green); background: var(--light-grey); color: var(--green-dark); }
+.account-personal-form .account-save-button { width: 269px; height: 63px; min-height: 63px; border-radius: 10px; align-self: flex-start; margin-top: 4px; padding: 0; border: 1px solid var(--green); background: var(--light-grey); color: var(--green-dark); }
 .account-personal-form .account-save-button:hover { border-color: var(--green); background: var(--green); color: #fff; }
 .account-save-button { width: 100%; min-height: 56px; margin-top: 4px; padding: 16px 25px; border: 0; font-family: 'Inter', Arial, sans-serif; font-size: 13px; cursor: pointer; }
 .account-flash { margin: 0 auto 18px; width: min(1135px, 100%); }
@@ -81,5 +81,25 @@
     .account-layout { gap: 16px; }
     .account-library-card { min-height: auto; margin-top: 20px; padding: 24px 0; }
     .library-errors { margin-right: 16px; margin-left: 16px; }
-    .library-table { min-width: 900px; }
+    .library-table-wrap { max-height: none; overflow: visible; }
+    .library-table { display: block; width: 100%; min-width: 0; border-collapse: separate; }
+    .library-table thead { display: none; }
+    .library-table tbody { display: block; width: 100%; }
+    .library-table tbody tr { position: relative; box-sizing: border-box; display: grid; grid-template-columns: 79px minmax(0, 1fr); grid-template-rows: 79px 62px 18px; align-content: space-between; column-gap: 12px; row-gap: 0; width: min(333px, 100%); height: 327px; margin: 0 auto 16px; padding: 55px; border-radius: 20px; background: var(--light-grey); }
+    .library-table tbody tr:nth-child(even), .library-table tbody tr:nth-child(odd) { background: var(--light-grey); }
+    .library-table td { display: block; width: auto !important; min-height: 0; padding: 0; font-size: 11px; }
+    .library-table td:nth-child(1) { grid-column: 1; grid-row: 1; }
+    .library-table td:nth-child(2) { position: absolute; top: 55px; right: 55px; left: 146px; overflow: hidden; }
+    .library-table td:nth-child(3) { position: absolute; top: 81px; right: 55px; left: 146px; overflow: hidden; }
+    .library-table td:nth-child(4) { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+    .library-table td:nth-child(5) { position: absolute; top: 106px; left: 146px; }
+    .library-table td:nth-child(6) { grid-column: 1 / -1; grid-row: 3; }
+    .library-book-photo { width: 79px; height: 79px; border-radius: 2px; }
+    .library-book-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+    .library-book-description { display: -webkit-box; width: 220px; height: 62px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: var(--dark-grey); font-size: 11px; line-height: 1.45; }
+    .availability-button { box-sizing: border-box; width: 70.62px; height: 18.4px; min-height: 18.4px; padding: 0 5px; font-size: 8px; white-space: nowrap; }
+    .library-row-actions { justify-content: center; gap: 18px; }
+    .library-row-actions a, .library-row-actions button { font-size: 11px; }
+    .library-empty-row { display: block !important; width: 100% !important; height: auto !important; min-height: 0; margin: 0; padding: 0; background: transparent !important; }
+    .library-empty-row .library-empty { display: block; width: min(333px, 100%); height: 120px; margin: 0 auto; }
 }

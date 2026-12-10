@@ -15,8 +15,9 @@
 .auth-intro { margin: 10px 0 26px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .auth-form { display: flex; flex-direction: column; }
 .auth-login-page .auth-form { margin-top: 32px; }
+.auth-register-page .auth-form { margin-top: 58px; }
 .auth-form label { margin: 0 0 7px; font-size: 11px; font-weight: 600; }
-.auth-form input { width: 100%; height: 43px; margin-bottom: 18px; padding: 0 12px; border: 1px solid #d7ded8; border-radius: 2px; outline: none; background: #fff; color: var(--ink); font: inherit; font-size: 12px; }
+.auth-form input { width: 100%; height: 43px; margin-bottom: 18px; padding: 0 12px; border: 1px solid #d7ded8; border-radius: 6px; outline: none; background: #fff; color: var(--ink); font: inherit; font-size: 12px; }
 .auth-form input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(19, 139, 101, .12); }
 .auth-form input::placeholder { color: #9aa39e; }
 .auth-submit { width: 100%; justify-content: space-between; margin-top: 5px; border: 0; cursor: pointer; font: inherit; font-size: 12px; }
@@ -42,12 +43,23 @@
     .auth-login-page .auth-main { padding: 0; }
     .auth-login-page .auth-card-login { width: 100%; }
     .auth-login-page .auth-card-login .auth-form-wrap { width: min(390px, 100%); padding: 36px 20px; }
+    .auth-register-page .auth-main { padding: 0; }
+    .auth-register-page .auth-card-register { width: 100%; }
+    .auth-register-page .auth-card-register .auth-form-wrap { width: min(390px, 100%); padding: 36px 20px; }
+    .auth-register-page .auth-field { display: flex; flex-direction: column; width: min(335px, 100%); height: 77px; }
+    .auth-register-page .auth-field label { display: block; height: 27px; margin: 0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 17px; text-align: left; }
+    .auth-register-page .auth-field input { box-sizing: border-box; width: 100%; height: 50px; flex: 0 0 50px; margin: 0; }
+    .auth-register-page .auth-field + .auth-field { margin-top: 32px; }
+    .auth-register-page .auth-submit { margin-top: 32px; }
     .auth-login-page .auth-field { display: flex; flex-direction: column; width: min(335px, 100%); height: 77px; }
-    .auth-login-page .auth-field label { display: block; height: 27px; margin: 0; color: #F5F3EF; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 17px; text-align: left; }
+    .auth-login-page .auth-field label { display: block; height: 27px; margin: 0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 17px; text-align: left; }
     .auth-login-page .auth-field input { box-sizing: border-box; width: 100%; height: 50px; flex: 0 0 50px; margin: 0; }
-    .auth-login-page .auth-field + .auth-field { margin-top: 18px; }
+    .auth-login-page .auth-field + .auth-field { margin-top: 32px; }
+    .auth-login-page .auth-submit { margin-top: 32px; }
     .auth-login-page .auth-card-login .auth-photo { justify-self: center; width: min(375.44px, 100%); height: 462px; min-height: 462px; }
     .auth-login-page .auth-card-login .auth-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center; }
+    .auth-register-page .auth-card-register .auth-photo { justify-self: center; width: min(375.44px, 100%); height: 462px; min-height: 462px; }
+    .auth-register-page .auth-card-register .auth-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center; }
     .auth-card { grid-template-columns: 1fr; }
     .auth-photo { min-height: 230px; }
     .auth-photo img { height: 230px; min-height: 230px; }
