@@ -43,6 +43,7 @@
     .book-grid { gap: 23px 13px; }
     .home-book-grid { gap: 23px 13px; }
     .cover { height: 220px; padding: 16px; }
+    .book-detail-page .book-detail-cover { box-sizing: border-box; width: min(375px, 100%); height: auto; min-height: 0; padding: 0; aspect-ratio: 720 / 863; }
     .cover-title { font-size: 23px; }
     .book-info { display: block; }
     .available { display: inline-block; margin-top: 8px; }
