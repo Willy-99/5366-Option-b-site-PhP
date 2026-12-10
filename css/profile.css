@@ -7,9 +7,6 @@
 .public-profile-heading p:last-child { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
 .public-profile-heading .button { margin-left: auto; padding: 14px 20px; font-size: 11px; }
 .public-profile-books { padding-top: 20px; padding-bottom: 50px; background: var(--white); }
-.public-profile-books .section-heading { justify-content: space-between; text-align: left; }
-.public-profile-books .section-heading h2 { font-size: 30px; }
-.public-profile-books .section-heading span { color: var(--muted); font-size: 11px; }
 
 .book-detail-status { width: min(485px, 100%); margin: -10px 0 18px; color: var(--muted); font-size: 11px; }
 .book-owner { color: inherit; text-decoration: none; }
@@ -21,6 +18,60 @@
     .public-profile-avatar { width: 60px; height: 60px; flex-basis: 60px; }
     .public-profile-heading h1 { font-size: 28px; }
     .public-profile-heading .button { width: 100%; margin: 0; }
-    .public-profile-books .section-heading { display: flex; align-items: end; gap: 10px; }
-    .public-profile-books .section-heading h2 { font-size: 25px; }
+}
+
+.public-profile-page { min-height: calc(100vh - 143px); padding: 101px 0 70px; background: #FAF9F7; }
+.public-profile-layout { display: grid; grid-template-columns: 341px 771px; gap: 28px; align-items: start; width: min(1140px, 100%); margin: 0 auto; }
+.public-profile-layout .public-profile-heading { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; width: 341px; height: 579px; margin: 0; padding: 36px; border-radius: 20px; background: #FFFFFF; text-align: center; }
+.public-profile-heading > div:nth-child(2) { width: 100%; }
+.public-profile-layout .public-profile-avatar { width: 135px; height: 135px; flex-basis: 135px; }
+.public-profile-layout .public-profile-heading .button { width: min(269px, 100%); margin: 0; }
+.public-profile-layout .public-profile-books { box-sizing: border-box; width: 771px; height: 579px; margin: 0; padding: 28px; overflow-y: auto; border-radius: 20px; background: #FFFFFF; }
+.public-profile-layout .public-profile-books .book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.public-profile-book-description { display: none; }
+
+@media (max-width: 700px) {
+    .public-profile-page { padding: 65px 0 46px; }
+    .public-profile-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; width: 100%; }
+    .public-profile-layout .public-profile-heading { width: min(333px, 100%); height: 579px; margin: 0 auto; padding: 32px 22px; }
+    .public-profile-layout .public-profile-books { width: 100%; height: auto; margin: 0; padding: 22px 0 40px; overflow: visible; border-radius: 0; background: transparent; }
+    .public-profile-layout .public-profile-books .book-grid { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+    .public-profile-layout .public-profile-books .book-card-link { display: block; width: min(333px, 100%); height: 327px; margin: 0 auto; }
+    .public-profile-layout .public-profile-books .book-card { box-sizing: border-box; display: grid; grid-template-columns: 79px minmax(0, 1fr); grid-template-rows: 79px 62px; align-content: space-between; column-gap: 12px; width: 100%; height: 100%; padding: 55px; border-radius: 20px; background: #FFFFFF; }
+    .public-profile-layout .public-profile-books .cover { grid-column: 1; grid-row: 1; width: 79px; height: 79px; min-height: 0; padding: 0; aspect-ratio: auto; box-shadow: none; }
+    .public-profile-layout .public-profile-books .cover::after { content: none; }
+    .public-profile-layout .public-profile-books .cover-image { width: 100%; height: 100%; object-fit: cover; }
+    .public-profile-layout .public-profile-books .book-info { grid-column: 2; grid-row: 1; display: block; min-width: 0; padding: 0; }
+    .public-profile-layout .public-profile-books .book-info h3 { margin: 0 0 5px; font-size: 12px; }
+    .public-profile-layout .public-profile-books .book-info p { margin: 0; font-size: 11px; }
+    .public-profile-layout .public-profile-books .book-info .available { display: none; }
+    .public-profile-layout .public-profile-books .book-status { display: none; }
+    .public-profile-book-description { display: -webkit-box; grid-column: 1 / -1; grid-row: 2; width: 220px; height: 62px; margin: 0; overflow: hidden; color: var(--dark-grey); font-size: 11px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+}
+.public-profile-heading .account-divider { width: 242px; margin: 54px 0 0; }
+.public-profile-heading .account-profile-summary h1 { margin: 0 0 12px; color: var(--dark-grey); font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 400; line-height: 1.2; }
+.public-profile-heading .account-profile-summary .account-joined { margin: 0 0 24px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; white-space: normal; }
+.public-profile-heading .account-profile-summary .account-library-label { margin: 0 0 8px; }
+.public-profile-heading .account-profile-summary .account-library-count { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 13px; }
+.public-profile-layout .public-profile-heading .public-profile-message-button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: min(269px, 100%); height: 63px; margin: 27px 0 0; padding: 0 16px; border-radius: 10px; font-family: 'Inter', Arial, sans-serif; font-size: 14px; text-align: center; }
+.public-profile-desktop-library { display: block; }
+.public-profile-mobile-library { display: none; }
+.public-profile-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: 'Inter', Arial, sans-serif; }
+.public-profile-table th { height: 40px; padding: 0 7px; background: #f6f7f6; color: var(--dark-grey); font-size: 8px; font-weight: 600; text-align: left; text-transform: uppercase; }
+.public-profile-table td { height: 112px; padding: 8px 7px; color: var(--dark-grey); font-size: 10px; vertical-align: middle; }
+.public-profile-table tbody tr:nth-child(even) { background: #edf2f6; }
+.public-profile-table tbody tr:nth-child(odd) { background: #FFFFFF; }
+.public-profile-table th:nth-child(1), .public-profile-table td:nth-child(1) { width: 14%; }
+.public-profile-table th:nth-child(2), .public-profile-table td:nth-child(2) { width: 20%; }
+.public-profile-table th:nth-child(3), .public-profile-table td:nth-child(3) { width: 20%; }
+.public-profile-table th:nth-child(4), .public-profile-table td:nth-child(4) { width: 46%; }
+.public-profile-table-image { display: block; width: 78px; height: 78px; object-fit: cover; }
+.public-profile-table-image-fallback { display: grid; place-items: center; background: #e8eee8; color: var(--grey); font-size: 16px; }
+.public-profile-table-title { color: var(--dark-grey); font-weight: 600; }
+.public-profile-table-title:hover { color: var(--green-dark); text-decoration: underline; }
+.public-profile-table-description { display: -webkit-box; width: 100%; max-height: 62px; margin: 0; overflow: hidden; color: var(--muted); font-style: italic; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+
+@media (max-width: 700px) {
+    .public-profile-desktop-library { display: none; }
+    .public-profile-mobile-library { display: block; }
 }

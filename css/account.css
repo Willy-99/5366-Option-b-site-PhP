@@ -78,6 +78,7 @@
 
 @media (max-width: 700px) {
     .account-main { width: 92%; padding: 30px 0 46px; }
+    .account-personal-form .account-save-button { align-self: center; }
     .account-layout { gap: 16px; }
     .account-library-card { min-height: auto; margin-top: 20px; padding: 24px 0; }
     .library-errors { margin-right: 16px; margin-left: 16px; }
