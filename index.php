@@ -75,6 +75,10 @@ try {
             $presentationController = new PresentationController();
             $presentationController->index();
             break;
+        case 'mentions-legales':
+            http_response_code(404);
+            (new View('Mentions légales indisponibles - TomTroc'))->render('errors/unavailable');
+            break;
         default:
             $livreController = new LivreController();
             $livreController->showLastBook();

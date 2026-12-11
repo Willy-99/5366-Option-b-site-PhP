@@ -1,6 +1,8 @@
 .site-footer { box-sizing: border-box; width: 100%; height: 61px; padding: 0 max(6.5vw, 28px); display: flex; align-items: center; justify-content: flex-end; background: var(--white); color: var(--dark-grey); }
 .footer-content { display: flex; align-items: center; justify-content: flex-end; gap: 32px; }
 .footer-policy, .footer-legal, .footer-copyright { color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-weight: 300; white-space: nowrap; }
+.footer-legal { text-decoration: none; }
+.footer-legal:hover { text-decoration: underline; }
 .footer-logo { display: flex; align-items: center; justify-content: center; width: 22px; height: 18px; }
 .footer-logo svg { display: block; width: 22px; height: 18px; }
 

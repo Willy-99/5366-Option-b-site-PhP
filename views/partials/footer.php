@@ -1,7 +1,7 @@
 <footer class="site-footer">
     <div class="footer-content">
         <span class="footer-policy">Politique de confidentialité</span>
-        <span class="footer-legal">Mentions légales</span>
+        <a class="footer-legal" href="index.php?page=mentions-legales">Mentions légales</a>
         <span class="footer-copyright">Tom Troc©</span>
         <a class="footer-logo" href="index.php" aria-label="Tom Troc, accueil">
             <svg width="22" height="18" viewBox="0 0 22 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
