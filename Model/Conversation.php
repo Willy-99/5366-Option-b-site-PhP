@@ -11,9 +11,14 @@ final class Conversation extends AbstractEntity
     private ?string $lastMessageAt = null;
     private int $unreadCount = 0;
 
-    public function setBookId(int|string|null $bookId): void
+    public function setBookId(?string $bookId): void
     {
-        $this->bookId = $bookId === null ? null : (int) $bookId;
+        if ($bookId === null) {
+            $this->bookId = null;
+            return;
+        }
+
+        $this->bookId = (int) $bookId;
     }
 
     public function getBookId(): ?int
