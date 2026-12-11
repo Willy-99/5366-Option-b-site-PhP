@@ -6,6 +6,7 @@ final class Conversation extends AbstractEntity
     private string $bookTitle = '';
     private int $otherUserId = 0;
     private string $otherPseudo = '';
+    private ?string $otherAvatarPath = null;
     private string $lastMessage = '';
     private ?string $lastMessageAt = null;
     private int $unreadCount = 0;
@@ -25,6 +26,8 @@ final class Conversation extends AbstractEntity
     public function getOtherUserId(): int { return $this->otherUserId; }
     public function setOtherPseudo(?string $otherPseudo): void { $this->otherPseudo = $otherPseudo ?? ''; }
     public function getOtherPseudo(): string { return $this->otherPseudo; }
+    public function setOtherAvatarPath(?string $otherAvatarPath): void { $this->otherAvatarPath = $otherAvatarPath; }
+    public function getOtherAvatarPath(): ?string { return $this->otherAvatarPath; }
     public function setLastMessage(?string $lastMessage): void { $this->lastMessage = $lastMessage ?? ''; }
     public function getLastMessage(): string { return $this->lastMessage; }
     public function setLastMessageAt(?string $lastMessageAt): void { $this->lastMessageAt = $lastMessageAt; }

@@ -15,102 +15,156 @@ final class MessageController
 
     public function showInbox(): void
     {
-        $userId = filter_var($_SESSION['user_id'] ?? null, FILTER_VALIDATE_INT);
+        $user = $this->getCurrentUserOrRedirect();
+        $userId = $user->getId();
+        $formResult = $this->handleSubmittedMessage($userId);
+        $selectionData = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET;
+        $selection = $this->loadConversationSelection($userId, $selectionData);
 
-        if ($userId === false || $userId === null || $userId < 1) {
-            $recipientId = $this->positiveInt($_GET['destinataire_id'] ?? null);
-            $bookId = $this->positiveInt($_GET['livre_id'] ?? null);
+        if ($selection === null) {
+            $this->renderConversationNotFound();
+            return;
+        }
 
-            if ($recipientId !== null && $bookId !== null) {
-                $_SESSION['pending_message_context'] = [
-                    'destinataire_id' => $recipientId,
-                    'livre_id' => $bookId,
-                ];
-            }
+        $this->renderInbox($user, $selection, $formResult['errors'], $formResult['messageBody']);
+    }
 
+    private function getCurrentUserOrRedirect(): User
+    {
+        $userId = $this->positiveInt($_SESSION['user_id'] ?? null);
+
+        if ($userId === null) {
+            $this->preservePendingMessageContext();
             $this->redirect('index.php?page=connexion');
         }
 
-        $user = $this->userService->getUserById((int) $userId);
+        $user = $this->userService->getUserById($userId);
 
         if ($user === null) {
             unset($_SESSION['user_id']);
             $this->redirect('index.php?page=connexion');
         }
 
+        return $user;
+    }
+
+    private function preservePendingMessageContext(): void
+    {
+        $recipientId = $this->positiveInt($_GET['destinataire_id'] ?? null);
+        $bookId = $this->positiveInt($_GET['livre_id'] ?? null);
+
+        if ($recipientId !== null && $bookId !== null) {
+            $_SESSION['pending_message_context'] = [
+                'destinataire_id' => $recipientId,
+                'livre_id' => $bookId,
+            ];
+        }
+    }
+
+    /** @return array{errors: string[], messageBody: string} */
+    private function handleSubmittedMessage(int $userId): array
+    {
         $errors = [];
         $messageBody = '';
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $messageBody = isset($_POST['message']) && is_string($_POST['message']) ? $_POST['message'] : '';
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            return ['errors' => $errors, 'messageBody' => $messageBody];
+        }
 
-            if (!$this->csrfService->isValid($_POST['csrf_token'] ?? null)) {
-                $errors[] = 'Le formulaire a expiré. Recharge la page et réessaie.';
-            } else {
-                $result = $this->messageService->sendMessage((int) $userId, $_POST);
-                $errors = $result['errors'];
+        $messageBody = isset($_POST['message']) && is_string($_POST['message']) ? $_POST['message'] : '';
 
-                if ($result['conversationId'] !== null) {
-                    $this->redirect('index.php?page=messagerie&conversation_id=' . $result['conversationId']);
-                }
+        if (!$this->csrfService->isValid($_POST['csrf_token'] ?? null)) {
+            $errors[] = 'Le formulaire a expiré. Recharge la page et réessaie.';
+        } else {
+            $result = $this->messageService->sendMessage($userId, $_POST);
+            $errors = $result['errors'];
+
+            if ($result['conversationId'] !== null) {
+                $this->redirect('index.php?page=messagerie&conversation_id=' . $result['conversationId']);
             }
         }
 
-        $selectionData = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET;
+        return ['errors' => $errors, 'messageBody' => $messageBody];
+    }
+
+    /**
+     * @return array{conversation: Conversation|null, recipient: User|null, book: Livre|null, messages: Message[]}|null
+     */
+    private function loadConversationSelection(int $userId, array $selectionData): ?array
+    {
         $conversationId = $this->positiveInt($selectionData['conversation_id'] ?? null);
-        $conversation = null;
-        $recipient = null;
-        $book = null;
-        $messages = [];
 
         if ($conversationId !== null) {
-            $conversation = $this->messageService->getConversation($conversationId, (int) $userId);
+            $conversation = $this->messageService->getConversation($conversationId, $userId);
 
             if ($conversation === null) {
-                http_response_code(404);
-                (new View('Conversation introuvable - TomTroc', 'messagerie'))->render('errors/not-found');
-                return;
+                return null;
             }
 
-            $this->messageService->markAsRead($conversationId, (int) $userId);
-            $messages = $this->messageService->getMessages($conversationId);
-        } else {
-            $recipientId = $this->positiveInt($selectionData['destinataire_id'] ?? null);
-            $bookId = $this->positiveInt($selectionData['livre_id'] ?? null);
+            $this->messageService->markAsRead($conversationId, $userId);
 
-            if ($recipientId !== null && $bookId !== null) {
-                $context = $this->messageService->getNewConversationContext((int) $userId, $recipientId, $bookId);
-
-                if ($context === null) {
-                    http_response_code(404);
-                    (new View('Conversation introuvable - TomTroc', 'messagerie'))->render('errors/not-found');
-                    return;
-                }
-
-                $recipient = $context['recipient'];
-                $book = $context['book'];
-                $conversation = $context['conversation'];
-
-                if ($conversation !== null) {
-                    $this->messageService->markAsRead($conversation->getId(), (int) $userId);
-                    $messages = $this->messageService->getMessages($conversation->getId());
-                }
-            }
+            return [
+                'conversation' => $conversation,
+                'recipient' => null,
+                'book' => null,
+                'messages' => $this->messageService->getMessages($conversationId),
+            ];
         }
 
+        $recipientId = $this->positiveInt($selectionData['destinataire_id'] ?? null);
+        $bookId = $this->positiveInt($selectionData['livre_id'] ?? null);
+        $selection = [
+            'conversation' => null,
+            'recipient' => null,
+            'book' => null,
+            'messages' => [],
+        ];
+
+        if ($recipientId === null || $bookId === null) {
+            return $selection;
+        }
+
+        $context = $this->messageService->getNewConversationContext($userId, $recipientId, $bookId);
+
+        if ($context === null) {
+            return null;
+        }
+
+        $selection['recipient'] = $context['recipient'];
+        $selection['book'] = $context['book'];
+        $selection['conversation'] = $context['conversation'];
+
+        if ($selection['conversation'] !== null) {
+            $conversationId = $selection['conversation']->getId();
+            $this->messageService->markAsRead($conversationId, $userId);
+            $selection['messages'] = $this->messageService->getMessages($conversationId);
+        }
+
+        return $selection;
+    }
+
+    /** @param array{conversation: Conversation|null, recipient: User|null, book: Livre|null, messages: Message[]} $selection */
+    private function renderInbox(User $user, array $selection, array $errors, string $messageBody): void
+    {
         $view = new View('Messagerie - TomTroc', 'messagerie');
         $view->render('messages/inbox', [
             'user' => $user,
-            'conversations' => $this->messageService->getConversations((int) $userId),
-            'conversation' => $conversation,
-            'recipient' => $recipient,
-            'book' => $book,
-            'messages' => $messages,
+            'conversations' => $this->messageService->getConversations($user->getId()),
+            'conversation' => $selection['conversation'],
+            'recipient' => $selection['recipient'],
+            'book' => $selection['book'],
+            'messages' => $selection['messages'],
             'errors' => $errors,
             'messageBody' => $messageBody,
             'csrfToken' => $this->csrfService->getToken(),
-            'messageUnreadCount' => $this->messageService->getUnreadCount((int) $userId),
+            'messageUnreadCount' => $this->messageService->getUnreadCount($user->getId()),
         ]);
+    }
+
+    private function renderConversationNotFound(): void
+    {
+        http_response_code(404);
+        (new View('Conversation introuvable - TomTroc', 'messagerie'))->render('errors/not-found');
     }
 
     private function positiveInt(mixed $value): ?int

@@ -12,6 +12,7 @@ final class MessageManager extends AbstractEntityManager
                 COALESCE(b.title, 'Livre supprimé') AS book_title,
                 CASE WHEN c.user_one_id = :current_user_for_id THEN u2.id ELSE u1.id END AS other_user_id,
                 CASE WHEN c.user_one_id = :current_user_for_pseudo THEN u2.pseudo ELSE u1.pseudo END AS other_pseudo,
+                CASE WHEN c.user_one_id = :current_user_for_avatar THEN u2.avatar_path ELSE u1.avatar_path END AS other_avatar_path,
                 COALESCE(last_message.body, '') AS last_message,
                 last_message.created_at AS last_message_at,
                 (
@@ -38,6 +39,7 @@ final class MessageManager extends AbstractEntityManager
         $statement = $this->db->query($sql, [
             'current_user_for_id' => $userId,
             'current_user_for_pseudo' => $userId,
+            'current_user_for_avatar' => $userId,
             'filter_user_one' => $userId,
             'filter_user_two' => $userId,
             'unread_user_id' => $userId,
@@ -60,6 +62,7 @@ final class MessageManager extends AbstractEntityManager
                 COALESCE(b.title, 'Livre supprimé') AS book_title,
                 CASE WHEN c.user_one_id = :current_user_for_id THEN u2.id ELSE u1.id END AS other_user_id,
                 CASE WHEN c.user_one_id = :current_user_for_pseudo THEN u2.pseudo ELSE u1.pseudo END AS other_pseudo,
+                CASE WHEN c.user_one_id = :current_user_for_avatar THEN u2.avatar_path ELSE u1.avatar_path END AS other_avatar_path,
                 COALESCE(last_message.body, '') AS last_message,
                 last_message.created_at AS last_message_at,
                 0 AS unread_count
@@ -81,6 +84,7 @@ final class MessageManager extends AbstractEntityManager
         $statement = $this->db->query($sql, [
             'current_user_for_id' => $userId,
             'current_user_for_pseudo' => $userId,
+            'current_user_for_avatar' => $userId,
             'filter_user_one' => $userId,
             'filter_user_two' => $userId,
             'conversation_id' => $conversationId,

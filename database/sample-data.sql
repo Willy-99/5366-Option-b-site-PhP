@@ -17,6 +17,10 @@ INSERT INTO users (pseudo, email, password_hash) VALUES
     ('Lotrfanclub67', 'lotrfanclub67@example.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.')
 ON DUPLICATE KEY UPDATE pseudo = VALUES(pseudo);
 
+UPDATE users SET avatar_path = 'public/images/avatar_04.jpg' WHERE pseudo = 'CamilleClubLit';
+UPDATE users SET avatar_path = 'public/images/avatar_05.jpg' WHERE pseudo = 'Hugo1990_12';
+UPDATE users SET avatar_path = 'public/images/avatar_06.jpeg' WHERE pseudo = 'Juju1432';
+
 -- Convertit les quatre anciens livres de démonstration vers les livres de la maquette.
 UPDATE books SET title = 'Esther', author = 'Alabaster'
 WHERE title = 'Les heures tranquilles' AND author = 'Élise Moreau';

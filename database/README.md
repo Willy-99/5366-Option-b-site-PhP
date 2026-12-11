@@ -22,4 +22,6 @@ Les images téléversées depuis **Mon compte** sont acceptées aux formats JPG,
 
 Les comptes présents dans `sample-data.sql` servent à afficher les pseudos des vendeurs. Pour créer et utiliser un compte de connexion, passe par `index.php?page=inscription` : le mot de passe est enregistré sous forme de hash. Les comptes d'exemple n'ont pas de mot de passe de démonstration documenté.
 
+Pour attribuer les avatars de démonstration à CamilleClubLit, Hugo1990_12 et Juju1432 dans une base déjà créée, importer `sample-avatars.sql`.
+
 La messagerie est réservée aux utilisateurs connectés. Depuis la fiche d'un livre, le bouton **Envoyer un message** ouvre une conversation avec son propriétaire. Les messages sont conservés dans `messages` et les conversations dans `conversations` ; le compteur de l'en-tête reflète le nombre de messages non lus.
