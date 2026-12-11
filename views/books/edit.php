@@ -7,11 +7,11 @@ require __DIR__ . '/../partials/head.php';
 <body class="account-page">
     <?php require __DIR__ . '/../partials/header.php'; ?>
 
-    <main class="book-edit-page section-wrap">
-        <a class="text-link" href="index.php?page=compte">← retour</a>
+    <main class="book-edit-page">
+        <a class="book-edit-back-link" href="index.php?page=compte">← Retour</a>
+        <h1 class="book-edit-page-title" id="edit-book-title">Modifier les informations</h1>
+
         <section class="account-card book-edit-card" aria-labelledby="edit-book-title">
-            <p class="eyebrow">Ma bibliothèque</p>
-            <h1 id="edit-book-title">Modifier un livre</h1>
 
             <?php if ($errors !== []): ?>
                 <ul class="form-errors book-edit-errors" role="alert">
@@ -53,7 +53,6 @@ require __DIR__ . '/../partials/head.php';
                 </div>
 
                 <div class="book-edit-photo-panel">
-                    <p class="book-edit-photo-label">Photo</p>
                     <?php if ($livre->getImagePath() !== null): ?>
                         <img class="current-book-image" src="<?= htmlspecialchars($livre->getImagePath(), ENT_QUOTES, 'UTF-8') ?>" alt="Couverture actuelle de <?= htmlspecialchars($livre->getTitle(), ENT_QUOTES, 'UTF-8') ?>">
                     <?php else: ?>

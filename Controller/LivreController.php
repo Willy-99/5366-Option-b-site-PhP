@@ -89,7 +89,7 @@ final class LivreController
             }
         }
 
-        (new View('Modifier un livre - TomTroc', 'compte'))->render('books/edit', [
+        (new View('Modifier les informations - TomTroc', 'compte'))->render('books/edit', [
             'livre' => $livre,
             'errors' => $errors,
             'formValues' => $formValues,
