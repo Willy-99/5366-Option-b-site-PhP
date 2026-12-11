@@ -5,6 +5,7 @@ final class Message extends AbstractEntity
     private int $conversationId = 0;
     private int $senderId = 0;
     private string $senderPseudo = '';
+    private ?string $senderAvatarPath = null;
     private string $body = '';
     private ?string $createdAt = null;
     private ?string $readAt = null;
@@ -15,6 +16,8 @@ final class Message extends AbstractEntity
     public function getSenderId(): int { return $this->senderId; }
     public function setSenderPseudo(?string $senderPseudo): void { $this->senderPseudo = $senderPseudo ?? ''; }
     public function getSenderPseudo(): string { return $this->senderPseudo; }
+    public function setSenderAvatarPath(?string $senderAvatarPath): void { $this->senderAvatarPath = $senderAvatarPath; }
+    public function getSenderAvatarPath(): ?string { return $this->senderAvatarPath; }
     public function setBody(string $body): void { $this->body = $body; }
     public function getBody(): string { return $this->body; }
     public function setCreatedAt(?string $createdAt): void { $this->createdAt = $createdAt; }

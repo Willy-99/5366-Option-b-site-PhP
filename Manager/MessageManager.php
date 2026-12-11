@@ -107,6 +107,7 @@ final class MessageManager extends AbstractEntityManager
     {
         $sql = <<<'SQL'
             SELECT m.id, m.conversation_id, m.sender_id, u.pseudo AS sender_pseudo,
+                   u.avatar_path AS sender_avatar_path,
                    m.body, m.created_at, m.read_at
             FROM messages AS m
             INNER JOIN users AS u ON u.id = m.sender_id
