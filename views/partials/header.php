@@ -56,7 +56,7 @@
                 <button class="header-link header-logout" type="submit">Déconnexion</button>
             </form>
         <?php else: ?>
-            <a class="header-link" href="index.php?page=connexion">Connexion</a>
+            <a class="header-login" href="index.php?page=connexion">Connexion</a>
         <?php endif; ?>
         </div>
     </div>

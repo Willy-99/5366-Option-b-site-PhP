@@ -75,13 +75,14 @@ require __DIR__ . '/partials/head.php';
             </div>
         </section>
 
+        <figure class="values-banner">
+            <picture>
+                <source media="(max-width: 560px)" srcset="public/images/clay-banks-4uH8rdyEbH4-unsplash%201.png">
+                <img src="public/images/values-library-banner.png" alt="Une lectrice devant des rayonnages de livres" loading="lazy">
+            </picture>
+        </figure>
+
         <section class="values-section" aria-labelledby="values-title">
-            <figure class="values-banner">
-                <picture>
-                    <source media="(max-width: 560px)" srcset="public/images/clay-banks-4uH8rdyEbH4-unsplash%201.png">
-                    <img src="public/images/values-library-banner.png" alt="Une lectrice devant des rayonnages de livres" loading="lazy">
-                </picture>
-            </figure>
             <article class="section-wrap values-article">
                 <h2 id="values-title">Nos valeurs</h2>
                 <div class="values-copy">
