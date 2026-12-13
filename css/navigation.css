@@ -1,11 +1,11 @@
 .site-header {
     width: 100%;
     min-height: 82px;
-    padding: 0 max(6.5vw, 28px);
+    padding: 0 150px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 32px;
+    gap: 0;
     background: #F5F3EF;
 }
 
@@ -14,15 +14,17 @@
 .brand-mark span { position: relative; font: size 15px; line-height: 1; }
 .brand-mark span:first-child { left: 11px; top: 4px; }
 .brand-mark span:last-child { right: 11px; bottom: 4px; }
-.main-nav { display: flex; align-items: center; gap: 28px; margin-left: 18px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
+.main-nav { display: flex; align-items: center; gap: 44px; margin-left: 78px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
 .main-nav a { transition: color .2s ease, font-weight .15s ease; }
 .main-nav a:first-child { color: var(--dark-grey); font-weight: 600; }
 .main-nav a:last-child { color: var(--dark-grey); font-weight: 400; }
 .main-nav a:hover, .main-nav .is-current { color: var(--green-dark); }
 .main-nav .is-current { color: var(--dark-grey); }
 .main-nav a:hover { font-weight: 700; }
-.header-actions { display: flex; align-items: center; gap: 13px; }
+.header-actions { display: flex; align-items: center; gap: 0; }
 .header-actions { margin-left: auto; }
+.header-actions .header-account { margin-left: 72px; }
+.header-actions .header-connection { margin-left: 58px; }
 .header-login { display: inline-flex; align-items: center; gap: 7px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; transition: color .2s ease, font-weight .15s ease; }
 .header-icon { width: 17px; height: 17px; flex: 0 0 auto; }
 .header-login:hover { color: var(--green-dark); font-weight: 700; }

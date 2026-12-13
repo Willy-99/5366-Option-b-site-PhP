@@ -35,7 +35,7 @@
         <span class="message-count" aria-label="<?= (int) $messageUnreadCount ?> messages non lus"><?= (int) $messageUnreadCount ?></span>
     <?php endif; ?>
 </a>
-    <a class="header-login" href="index.php?page=compte">
+    <a class="header-login header-account" href="index.php?page=compte">
         <svg class="header-icon account-icon"
             width="10"
             height="13"
@@ -56,7 +56,7 @@
                 <button class="header-link header-logout" type="submit">Déconnexion</button>
             </form>
         <?php else: ?>
-            <a class="header-login" href="index.php?page=connexion">Connexion</a>
+            <a class="header-login header-connection" href="index.php?page=connexion">Connexion</a>
         <?php endif; ?>
         </div>
     </div>
