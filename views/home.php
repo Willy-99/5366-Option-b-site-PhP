@@ -9,9 +9,11 @@ require __DIR__ . '/partials/head.php';
 
     <main>
         <section class="hero" aria-labelledby="hero-title">
-            <div class="hero-art hero-photo">
-                <img src="public/images/home-bookshop-hamza.png" alt="Un homme lit devant une librairie remplie de livres d’occasion">
-                <span class="image-credit">Hamza</span>
+            <div class="hero-art">
+                <figure class="hero-photo">
+                    <img src="public/images/home-bookshop-hamza.png" alt="Un homme lit devant une librairie remplie de livres d’occasion">
+                    <figcaption class="image-credit">Hamza</figcaption>
+                </figure>
             </div>
 
             <div class="hero-copy">

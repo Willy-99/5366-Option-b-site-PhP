@@ -17,7 +17,7 @@
         </nav>
 
         <div class="header-actions">
-        <a class="header-login" href="index.php?page=messagerie">
+        <a class="header-login <?= $currentPage === 'messagerie' ? 'is-current' : '' ?>" href="index.php?page=messagerie" <?= $currentPage === 'messagerie' ? 'aria-current="page"' : '' ?>>
 	<svg class="header-icon message-icon"
         width="15"
         height="14"
@@ -35,7 +35,7 @@
         <span class="message-count" aria-label="<?= (int) $messageUnreadCount ?> messages non lus"><?= (int) $messageUnreadCount ?></span>
     <?php endif; ?>
 </a>
-    <a class="header-login header-account" href="index.php?page=compte">
+    <a class="header-login header-account <?= $currentPage === 'compte' ? 'is-current' : '' ?>" href="index.php?page=compte" <?= $currentPage === 'compte' ? 'aria-current="page"' : '' ?>>
         <svg class="header-icon account-icon"
             width="10"
             height="13"
@@ -51,12 +51,12 @@
         Mon compte
     </a>
         <?php if (!empty($_SESSION['user_id'])): ?>
-            <form class="header-logout-form" action="index.php?page=deconnexion" method="post">
+            <form class="header-logout-form header-connection" action="index.php?page=deconnexion" method="post">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((new CsrfService())->getToken(), ENT_QUOTES, 'UTF-8') ?>">
-                <button class="header-link header-logout" type="submit">Déconnexion</button>
+                <button class="header-login header-logout" type="submit">Déconnexion</button>
             </form>
         <?php else: ?>
-            <a class="header-login header-connection" href="index.php?page=connexion">Connexion</a>
+            <a class="header-login header-connection <?= $currentPage === 'connexion' ? 'is-current' : '' ?>" href="index.php?page=connexion" <?= $currentPage === 'connexion' ? 'aria-current="page"' : '' ?>>Connexion</a>
         <?php endif; ?>
         </div>
     </div>
