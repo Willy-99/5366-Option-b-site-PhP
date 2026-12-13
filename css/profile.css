@@ -5,7 +5,7 @@
 .public-profile-heading .eyebrow { margin-bottom: 5px; }
 .public-profile-heading h1 { margin: 0; color: #000; font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 400; }
 .public-profile-heading p:last-child { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
-.public-profile-heading .button { margin-left: auto; padding: 14px 20px; font-size: 11px; }
+.public-profile-heading .button { margin-left: auto; padding: 14px 20px; }
 .public-profile-books { padding-top: 20px; padding-bottom: 50px; background: var(--white); }
 
 .book-detail-status { width: min(485px, 100%); margin: -10px 0 18px; color: var(--muted); font-size: 11px; }
@@ -53,7 +53,7 @@
 .public-profile-heading .account-profile-summary .account-joined { margin: 0 0 24px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; white-space: normal; }
 .public-profile-heading .account-profile-summary .account-library-label { margin: 0 0 8px; }
 .public-profile-heading .account-profile-summary .account-library-count { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 13px; }
-.public-profile-layout .public-profile-heading .public-profile-message-button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: min(269px, 100%); height: 63px; margin: 27px 0 0; padding: 0 16px; border-radius: 10px; font-family: 'Inter', Arial, sans-serif; font-size: 14px; text-align: center; }
+.public-profile-layout .public-profile-heading .public-profile-message-button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: min(269px, 100%); height: 63px; margin: 27px 0 0; padding: 0 16px; border-radius: 10px; text-align: center; }
 .public-profile-desktop-library { display: block; }
 .public-profile-mobile-library { display: none; }
 .public-profile-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: 'Inter', Arial, sans-serif; }

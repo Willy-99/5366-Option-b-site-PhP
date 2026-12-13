@@ -1,6 +1,7 @@
 @media (max-width: 900px) {
     .page-home > .site-header { height: auto; min-height: 80px; }
     .page-home .hero, .page-home .catalogue, .page-home .how-it-works, .page-home .values-section { height: auto; min-height: 0; }
+    .page-home .catalogue .section-heading { margin-bottom: 35px; }
     .page-home .values-banner { height: auto; aspect-ratio: 1440 / 230; }
 }
 

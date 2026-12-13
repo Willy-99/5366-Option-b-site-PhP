@@ -8,6 +8,16 @@
 .book-card-link { display: block; min-width: 0; color: inherit; text-decoration: none; }
 .book-card-link:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
 .book-card { min-width: 0; }
+.catalogue-book-link { width: min(200px, 100%); height: 324px; justify-self: center; }
+.catalogue-book-card { width: 100%; height: 324px; border-radius: 0 0 10px 10px; background: #FFFFFF; }
+.catalogue-book-card .cover { width: 100%; height: auto; aspect-ratio: 1; padding: 0; box-shadow: none; }
+.catalogue-book-card .book-info { display: block; box-sizing: border-box; width: calc(100% + 20px); height: 124px; margin-left: -10px; padding: 24px 14px; overflow: hidden; border-radius: 0 0 10px 10px; background: #FFFFFF; }
+.catalogue-book-card .book-info h3 { margin: 0 0 16px; font-size: 14px; font-weight: 400; }
+.catalogue-book-card .book-info p { margin: 0; color: var(--grey); font-size: 11px; }
+.catalogue-book-card .book-info .book-seller { margin-top: 27px; color: #A6A6A6; font-size: 8px; }
+.catalogue-book-card:hover .cover { transform: none; box-shadow: none; }
+.catalogue-book-link:hover .catalogue-book-card { transform: translateY(-4px); }
+.catalogue-book-card { transition: transform .2s ease; }
 .cover { position: relative; height: 210px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; color: #fffdf7; box-shadow: 0 8px 20px rgba(29,52,43,.08); transition: transform .25s ease, box-shadow .25s ease; }
 .home-book-grid .cover { height: auto; aspect-ratio: 1; padding: 0; }
 .cover-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -73,6 +83,7 @@
     .catalogue-toolbar { grid-template-columns: minmax(0, 1fr); gap: 22px; width: 100%; }
     .catalogue-intro h1 { font-size: clamp(28px, 8vw, 36px); line-height: 1.2; }
     .book-search { width: min(322px, 100%); }
+    .catalogue-book-link, .catalogue-book-card { height: auto; }
     .book-detail { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cover" "copy"; min-height: 0; }
     .book-detail-copy { padding: 52px 8vw 58px; }
     .book-owner { margin-bottom: 22px; }
