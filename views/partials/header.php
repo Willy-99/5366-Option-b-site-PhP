@@ -1,7 +1,7 @@
 <header class="site-header">
     <a class="brand" href="index.php" aria-label="TomTroc, accueil">
         <span class="brand-mark" aria-hidden="true"><span>T</span><span>T</span></span>
-        <span>TomTroc</span>
+        <span>Tom Troc</span>
     </a>
 
     <button class="mobile-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="header-menu" aria-expanded="false">
