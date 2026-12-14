@@ -61,7 +61,7 @@
 .how-inner { display: block; }
 .how-heading { max-width: 760px; margin: 0 auto 34px; text-align: center; }
 .how-heading h2 { line-height: 1.25; }
-.how-intro { box-sizing: border-box; width: min(397px, 100%); height: 38px; margin: 16px auto 0; color: #687771; font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 300; line-height: 1.2; text-align: center; }
+.how-intro { box-sizing: border-box; width: min(397px, 100%); height: 38px; margin: 16px auto 0; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 300; line-height: 1.2; text-align: center; }
 .steps { display: grid; grid-template-columns: repeat(4, 215px); justify-content: center; gap: 36px; max-width: 970px; margin: 0 auto; padding: 0; list-style: none; }
 .steps li { box-sizing: border-box; display: grid; place-items: center; justify-self: center; width: 215px; height: 139px; min-height: 139px; padding: 44px; border-radius: 10px; background: #FFFFFF; color: #292929; }
 .steps li:nth-child(2), .steps li:nth-child(4) { padding-right: 22px; padding-left: 22px; }
@@ -72,7 +72,7 @@
 .values-banner { box-sizing: border-box; display: block; width: 100%; height: 230px; margin: 0; overflow: hidden; background: #d9e1d8; }
 .values-banner picture { display: block; width: 100%; height: 100%; }
 .values-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-.values-section { box-sizing: border-box; height: 671px; padding: 79px 0 0; background: #FAF9F7; }
+.values-section { box-sizing: border-box; height: 671px; padding: 79px 0 0; background: #F5F3EF; }
 .values-article { width: min(392px, 100%); max-width: 392px; margin-left: calc(50% - 178px); text-align: left; }
 .values-article h2 { width: 165px; height: 43px; margin: 0 0 29px; display: flex; align-items: center; color: #000; font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 400; line-height: 43px; }
 .values-copy { width: 100%; max-width: 392px; min-height: 304px; height: auto; color: #292929; }

@@ -20,11 +20,12 @@ final class LivreManager extends AbstractEntityManager
                 books.cover_color,
                 books.status,
                 books.is_available,
+                books.published_at,
                 users.pseudo AS seller_pseudo
             FROM books
             INNER JOIN users ON users.id = books.owner_id
             WHERE books.is_available = 1
-            ORDER BY books.created_at DESC, books.id DESC
+            ORDER BY books.published_at DESC, books.id DESC
             LIMIT 4
             SQL;
 
@@ -54,6 +55,7 @@ final class LivreManager extends AbstractEntityManager
                 books.cover_color,
                 books.status,
                 books.is_available,
+                books.published_at,
                 users.pseudo AS seller_pseudo
             FROM books
             INNER JOIN users ON users.id = books.owner_id
@@ -66,7 +68,7 @@ final class LivreManager extends AbstractEntityManager
             $parameters['title'] = '%' . $searchTerm . '%';
         }
 
-        $sql .= ' ORDER BY books.created_at DESC, books.id DESC';
+        $sql .= ' ORDER BY books.published_at DESC, books.id DESC';
 
         $statement = $this->db->query($sql, $parameters);
         $livres = [];

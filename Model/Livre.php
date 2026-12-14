@@ -10,6 +10,7 @@ final class Livre extends AbstractEntity
     private ?string $imagePath = null;
     private string $coverColor = 'sage';
     private string $status = 'available';
+    private ?string $publishedAt = null;
     private string $sellerPseudo = '';
     private ?string $sellerAvatarPath = null;
     private ?string $sellerCreatedAt = null;
@@ -106,6 +107,16 @@ final class Livre extends AbstractEntity
     public function getStatus(): string
     {
         return $this->status;
+    }
+
+    public function setPublishedAt(?string $publishedAt): void
+    {
+        $this->publishedAt = $publishedAt;
+    }
+
+    public function getPublishedAt(): ?string
+    {
+        return $this->publishedAt;
     }
 
     public function getCoverColor(): string

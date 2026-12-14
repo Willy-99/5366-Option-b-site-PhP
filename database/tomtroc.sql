@@ -38,6 +38,7 @@ CREATE TABLE `books` (
   `cover_color` varchar(24) NOT NULL DEFAULT 'sage',
   `is_available` tinyint(1) NOT NULL DEFAULT 1,
   `status` varchar(24) NOT NULL DEFAULT 'available',
+  `published_at` datetime NOT NULL DEFAULT current_timestamp(),
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -63,6 +64,28 @@ INSERT INTO `books` (`id`, `owner_id`, `title`, `author`, `genre`, `description`
 (14, 20, 'Narnia', 'C.S Lewis', 'Non renseigné', NULL, 'public/images/Narnia.jpeg', 'sage', 1, 'available', '2026-12-02 21:02:28', '2026-12-02 21:15:28'),
 (15, 21, 'Company Of One', 'Paul Jarvis', 'Non renseigné', NULL, 'public/images/Company Of One.jpeg', 'sage', 1, 'available', '2026-12-02 21:01:28', '2026-12-02 21:15:28'),
 (16, 22, 'The Two Towers', 'J.R.R Tolkien', 'Non renseigné', NULL, 'public/images/The Two Towers.jpeg', 'sage', 1, 'available', '2026-12-02 21:00:28', '2026-12-02 21:15:28');
+
+-- Date de mise en ligne destinée au tri du catalogue.
+UPDATE `books`
+SET `published_at` = CASE `title`
+  WHEN 'Esther' THEN '2026-12-02 21:15:28'
+  WHEN 'The Kinfolk Table' THEN '2026-12-02 21:14:28'
+  WHEN 'Wabi Sabi' THEN '2026-12-02 21:13:28'
+  WHEN 'Milk & honey' THEN '2026-12-02 21:12:28'
+  WHEN 'Delight!' THEN '2026-12-02 21:11:28'
+  WHEN 'Milwaukee Mission' THEN '2026-12-02 21:10:28'
+  WHEN 'Minimalist Graphics' THEN '2026-12-02 21:09:28'
+  WHEN 'Hygge' THEN '2026-12-02 21:08:28'
+  WHEN 'Innovation' THEN '2026-12-02 21:07:28'
+  WHEN 'Psalms' THEN '2026-12-02 21:06:28'
+  WHEN 'Thinking, Fast & Slow' THEN '2026-12-02 21:05:28'
+  WHEN 'A Book Full Of Hope' THEN '2026-12-02 21:04:28'
+  WHEN 'The Subtle Art Of Not Giving A F*ck' THEN '2026-12-02 21:03:28'
+  WHEN 'Narnia' THEN '2026-12-02 21:02:28'
+  WHEN 'Company Of One' THEN '2026-12-02 21:01:28'
+  WHEN 'The Two Towers' THEN '2026-12-02 21:00:28'
+  ELSE `published_at`
+END;
 
 -- --------------------------------------------------------
 
@@ -146,6 +169,20 @@ INSERT INTO `users` (`id`, `pseudo`, `email`, `password_hash`, `avatar_path`, `c
 (22, 'Lotrfanclub67', 'lotrfanclub67@example.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', NULL, '2026-12-02 21:15:28'),
 (26, 'AdminTT', 'admin@tomtroc.fr', '$2y$10$dzp3QCPF3PxO2GAKlpXB1e0X3wNuFZNHlSJblkwD5ScRLYYBiE2qq', 'public/uploads/avatars/79283b606ab2d4d01f6c3498b5fd5842.jpg', '2026-12-03 11:50:34');
 
+-- Garantit la présence et la disponibilité de Wabi Sabi sans créer de doublon.
+INSERT INTO `books` (`owner_id`, `title`, `author`, `genre`, `description`, `image_path`, `cover_color`, `is_available`, `status`)
+SELECT `users`.`id`, 'Wabi Sabi', 'Beth Kempton', 'Bien-être', NULL, 'public/images/wabi_sabi.png', 'blue', 1, 'available'
+FROM `users`
+WHERE `users`.`pseudo` = 'Alexlecture'
+  AND NOT EXISTS (SELECT 1 FROM `books` WHERE `books`.`title` = 'Wabi Sabi')
+LIMIT 1;
+
+UPDATE `books`
+SET `is_available` = 1,
+    `status` = 'available',
+    `published_at` = '2026-12-02 21:13:28'
+WHERE `title` = 'Wabi Sabi';
+
 --
 -- Index pour les tables déchargées
 --
@@ -156,6 +193,7 @@ INSERT INTO `users` (`id`, `pseudo`, `email`, `password_hash`, `avatar_path`, `c
 ALTER TABLE `books`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_books_available_created` (`is_available`,`created_at`),
+  ADD KEY `idx_books_available_published` (`is_available`,`published_at`,`id`),
   ADD KEY `idx_books_title` (`title`),
   ADD KEY `fk_books_owner` (`owner_id`),
   ADD KEY `idx_books_status_created` (`status`,`created_at`);
