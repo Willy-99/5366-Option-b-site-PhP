@@ -56,29 +56,30 @@
 .page-home .catalogue { box-sizing: border-box; width: 100%; height: 702px; padding: 78px 0 64px; background: #FAF9F7; }
 .page-home .catalogue .section-heading { margin-bottom: 82px; }
 .catalogue-actions { display: flex; justify-content: center; margin-top: 48px; }
+.catalogue-actions > .button { width: 218px; height: 63px; padding: 0; }
 .how-it-works { box-sizing: border-box; height: 556px; padding: 82px 0 88px; background: #F5F3EF; }
 .how-inner { display: block; }
 .how-heading { max-width: 760px; margin: 0 auto 34px; text-align: center; }
 .how-heading h2 { line-height: 1.25; }
-.how-intro { max-width: 620px; margin: 16px auto 0; color: #687771; font-size: 14px; line-height: 1.7; }
+.how-intro { box-sizing: border-box; width: min(397px, 100%); height: 38px; margin: 16px auto 0; color: #687771; font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 300; line-height: 1.2; text-align: center; }
 .steps { display: grid; grid-template-columns: repeat(4, 215px); justify-content: center; gap: 36px; max-width: 970px; margin: 0 auto; padding: 0; list-style: none; }
 .steps li { box-sizing: border-box; display: grid; place-items: center; justify-self: center; width: 215px; height: 139px; min-height: 139px; padding: 44px; border-radius: 10px; background: #FFFFFF; color: #292929; }
 .steps li:nth-child(2), .steps li:nth-child(4) { padding-right: 22px; padding-left: 22px; }
 .steps p { width: 100%; margin: 0; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.2; text-align: center; }
 .how-actions { display: flex; justify-content: center; margin-top: 34px; }
-.how-actions > .button { width: 152px; height: 63px; padding: 0; }
+.how-actions > .button { width: 218px; height: 63px; padding: 0; }
 
 .values-banner { box-sizing: border-box; display: block; width: 100%; height: 230px; margin: 0; overflow: hidden; background: #d9e1d8; }
 .values-banner picture { display: block; width: 100%; height: 100%; }
 .values-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 .values-section { box-sizing: border-box; height: 671px; padding: 79px 0 0; background: #FAF9F7; }
-.values-article { width: 392px; max-width: 392px; margin-left: calc(50% - 178px); text-align: left; }
+.values-article { width: min(392px, 100%); max-width: 392px; margin-left: calc(50% - 178px); text-align: left; }
 .values-article h2 { width: 165px; height: 43px; margin: 0 0 29px; display: flex; align-items: center; color: #000; font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 400; line-height: 43px; }
-.values-copy { width: 392px; min-height: 304px; height: auto; }
-.values-article .values-copy > p { max-width: 100%; margin: 0; padding: 0; border: 0; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 18px; font-weight: 300; line-height: 1; text-align: justify; hyphens: auto; }
+.values-copy { width: 100%; max-width: 392px; min-height: 304px; height: auto; color: #292929; }
+.values-article .values-copy > p { max-width: 100%; margin: 0; padding: 0; border: 0; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 18px; font-weight: 300; line-height: 1; text-align: left; hyphens: auto; }
 .values-article .values-copy > p.values-highlight { margin-block: 1.2em; line-height: 1; }
-.values-article > .values-signature { position: relative; display: block; width: 462px; height: 102px; margin: 25px 0 0; color: var(--green-dark); }
-.values-signature span { position: absolute; top: 14px; left: 0; width: 103px; height: 15px; font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-style: italic; font-weight: 400; line-height: 15px; white-space: nowrap; }
+.values-article > .values-signature { position: relative; display: block; width: 462px; height: 102px; margin: 25px 0 0; color: #A6A6A6; }
+.values-signature span { position: absolute; top: 14px; left: 0; width: 103px; height: 15px; color: #A6A6A6; font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-style: italic; font-weight: 400; line-height: 15px; white-space: nowrap; }
 .values-signature img { position: absolute; top: 0; left: 342px; display: block; width: 120px; height: 102px; object-fit: contain; }
 
 
