@@ -38,7 +38,7 @@ require __DIR__ . '/../partials/head.php';
                         <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
                     </div>
 
-                    <button class="button button-green auth-submit" type="submit">S'inscrire <span aria-hidden="true">→</span></button>
+                    <button class="button button-green auth-submit" type="submit">S'inscrire</button>
                 </form>
 
                 <p class="auth-switch">Déjà inscrit ? <a href="index.php?page=connexion">Connectez-vous</a></p>
