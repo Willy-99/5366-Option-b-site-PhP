@@ -23,7 +23,7 @@ require __DIR__ . '/../partials/head.php';
                     <p class="book-section-label">Description</p>
                     <div class="book-detail-description">
                         <?php foreach (preg_split('/\R\s*\R/', trim($livre->getDescription())) as $paragraph): ?>
-                            <p><?= nl2br(htmlspecialchars($paragraph, ENT_QUOTES, 'UTF-8')) ?></p>
+                            <p><?= nl2br(htmlspecialchars($paragraph, ENT_QUOTES, 'UTF-8'), false) ?></p>
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
@@ -48,7 +48,7 @@ require __DIR__ . '/../partials/head.php';
 
             <div class="cover cover-<?= htmlspecialchars($livre->getCoverColor(), ENT_QUOTES, 'UTF-8') ?> book-detail-cover">
                 <?php if ($livre->getImagePath() !== null): ?>
-                    <img class="cover-image" src="<?= htmlspecialchars($livre->getImagePath(), ENT_QUOTES, 'UTF-8') ?>" alt="Couverture du livre <?= htmlspecialchars($livre->getTitle(), ENT_QUOTES, 'UTF-8') ?>">
+                    <img class="cover-image" src="<?= htmlspecialchars(str_replace(' ', '%20', $livre->getImagePath()), ENT_QUOTES, 'UTF-8') ?>" alt="Couverture du livre <?= htmlspecialchars($livre->getTitle(), ENT_QUOTES, 'UTF-8') ?>">
                 <?php else: ?>
                     <span class="cover-label"><?= htmlspecialchars($livre->getGenre(), ENT_QUOTES, 'UTF-8') ?></span>
                     <span class="cover-title"><?= htmlspecialchars($livre->getTitle(), ENT_QUOTES, 'UTF-8') ?></span>

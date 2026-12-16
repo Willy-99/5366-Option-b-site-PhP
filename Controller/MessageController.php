@@ -26,7 +26,44 @@ final class MessageController
             return;
         }
 
-        $this->renderInbox($user, $selection, $formResult['errors'], $formResult['messageBody']);
+        $conversations = $this->messageService->getConversations($userId);
+        $demoConversations = $conversations === [] ? $this->messageService->getDemoConversations() : [];
+
+        // À l'ouverture sans fil demandé, afficher la conversation la plus récente.
+        // Sur mobile, la vue conserve l'historique en premier ; le fil s'ouvre au clic.
+        if (
+            $_SERVER['REQUEST_METHOD'] === 'GET'
+            && $selection['conversation'] === null
+            && $selection['recipient'] === null
+            && $selection['book'] === null
+            && $conversations !== []
+        ) {
+            $latestConversation = $conversations[0];
+            $selection['conversation'] = $this->messageService->getConversation($latestConversation->getId(), $userId);
+
+            if ($selection['conversation'] !== null) {
+                $latestConversationId = $selection['conversation']->getId();
+                $this->messageService->markAsRead($latestConversationId, $userId);
+                $selection['messages'] = $this->messageService->getMessages($latestConversationId);
+            }
+        }
+
+        $demoKey = isset($_GET['demo_conversation']) && is_string($_GET['demo_conversation'])
+            ? $_GET['demo_conversation']
+            : '';
+        $demoConversation = $demoConversations !== []
+            ? ($demoKey === '' ? $demoConversations[0] : $this->messageService->getDemoConversation($demoKey))
+            : null;
+
+        $this->renderInbox(
+            $user,
+            $selection,
+            $formResult['errors'],
+            $formResult['messageBody'],
+            $conversations,
+            $demoConversations,
+            $demoConversation
+        );
     }
 
     private function getCurrentUserOrRedirect(): User
@@ -144,12 +181,22 @@ final class MessageController
     }
 
     /** @param array{conversation: Conversation|null, recipient: User|null, book: Livre|null, messages: Message[]} $selection */
-    private function renderInbox(User $user, array $selection, array $errors, string $messageBody): void
+    private function renderInbox(
+        User $user,
+        array $selection,
+        array $errors,
+        string $messageBody,
+        array $conversations,
+        array $demoConversations,
+        ?array $demoConversation
+    ): void
     {
         $view = new View('Messagerie - TomTroc', 'messagerie');
         $view->render('messages/inbox', [
             'user' => $user,
-            'conversations' => $this->messageService->getConversations($user->getId()),
+            'conversations' => $conversations,
+            'demoConversations' => $demoConversations,
+            'demoConversation' => $demoConversation,
             'conversation' => $selection['conversation'],
             'recipient' => $selection['recipient'],
             'book' => $selection['book'],

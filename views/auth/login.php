@@ -39,7 +39,7 @@ require __DIR__ . '/../partials/head.php';
             </div>
 
             <div class="auth-photo">
-                <img src="public/images/marialaura-gionfriddo-50G3FvyQxX0-unsplash 1.jpeg" alt="Une lectrice découvre un livre dans une bibliothèque">
+                <img src="public/images/marialaura-gionfriddo-50G3FvyQxX0-unsplash%201.jpeg" alt="Une lectrice découvre un livre dans une bibliothèque">
             </div>
         </section>
     </main>

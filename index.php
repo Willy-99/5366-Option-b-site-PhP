@@ -15,6 +15,10 @@ try {
     $GLOBALS['messageUnreadCount'] = $messageUnreadCount;
 
     switch ($page) {
+        case 'accueil':
+            $livreController = new LivreController();
+            $livreController->showLastBook();
+            break;
         case 'connexion':
             $authController = new AuthController();
             $authController->login();
@@ -75,13 +79,9 @@ try {
             $presentationController = new PresentationController();
             $presentationController->index();
             break;
-        case 'mentions-legales':
-            http_response_code(404);
-            (new View('Mentions légales indisponibles - TomTroc'))->render('errors/unavailable');
-            break;
         default:
-            $livreController = new LivreController();
-            $livreController->showLastBook();
+            http_response_code(404);
+            (new View('Page introuvable - TomTroc'))->render('errors/not-found');
     }
 } catch (PDOException | RuntimeException $exception) {
     $previousException = $exception->getPrevious();

@@ -32,7 +32,7 @@
     </svg>
     Messagerie
     <?php if (($messageUnreadCount ?? 0) > 0): ?>
-        <span class="message-count" aria-label="<?= (int) $messageUnreadCount ?> messages non lus"><?= (int) $messageUnreadCount ?></span>
+        <span class="message-count" role="status" aria-label="<?= (int) $messageUnreadCount ?> messages non lus"><?= (int) $messageUnreadCount ?></span>
     <?php endif; ?>
 </a>
     <a class="header-login header-account <?= $currentPage === 'compte' ? 'is-current' : '' ?>" href="index.php?page=compte" <?= $currentPage === 'compte' ? 'aria-current="page"' : '' ?>>

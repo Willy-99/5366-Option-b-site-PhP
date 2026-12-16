@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <?php
-$pageDescription = 'Le livre demandé est introuvable sur TomTroc.';
+$pageDescription = 'La page demandée est introuvable sur TomTroc.';
 require __DIR__ . '/../partials/head.php';
 ?>
 <body>
@@ -9,9 +9,9 @@ require __DIR__ . '/../partials/head.php';
 
     <main class="section-wrap not-found-page">
         <p class="eyebrow">Erreur 404</p>
-        <h1>Ce livre est introuvable.</h1>
-        <p>Il a peut-être déjà trouvé un nouveau lecteur.</p>
-        <a class="button button-green" href="index.php?page=livres">Voir tous les livres</a>
+        <h1>Cette page est introuvable.</h1>
+        <p>L’adresse demandée n’existe pas ou a été déplacée.</p>
+        <a class="button button-green" href="index.php">Retour à l’accueil</a>
     </main>
 
     <?php require __DIR__ . '/../partials/footer.php'; ?>

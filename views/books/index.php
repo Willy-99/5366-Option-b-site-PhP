@@ -29,6 +29,8 @@ require __DIR__ . '/../partials/head.php';
                     <h2>Résultats de recherche</h2>
                     <a class="text-link" href="index.php?page=livres">Effacer la recherche <span aria-hidden="true">×</span></a>
                 </div>
+            <?php else: ?>
+                <h2 class="visually-hidden">Livres disponibles à l’échange</h2>
             <?php endif; ?>
 
             <?php if ($livres === []): ?>

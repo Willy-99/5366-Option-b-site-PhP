@@ -13,7 +13,7 @@
 .avatar-modify-button:hover { color: var(--dark-grey); }
 .account-divider { width: 242px; height: 1px; margin: 0; border: 0; background: var(--light-grey); }
 .account-profile-summary { width: 134px; text-align: center; }
-.account-profile-summary h1 { margin: 0 0 7px; color: var(--dark-grey); font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; }
+.account-profile-summary h2 { margin: 0 0 7px; color: var(--dark-grey); font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; }
 .account-joined { color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.4; white-space: nowrap; }
 .account-library-label { margin: 0 0 5px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 8px; font-weight: 600; text-transform: uppercase; }
 .account-library-count { margin: 0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 13px; }
@@ -21,7 +21,7 @@
 .account-personal-card h2 { margin: 36px 0 26px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 400; }
 .account-personal-form { width: 322px; max-width: 100%; margin-left: 0; display: flex; flex-direction: column; }
 .account-personal-form label { margin: 0 0 9px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
-.account-personal-form input { width: 100%; height: 50px; margin-bottom: 34px; padding: 0 16px; border: 1px solid #F0F0F0; border-radius: 6px; background: #FFFFFF; color: #A6A6A6; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
+.account-personal-form input { width: 100%; height: 50px; margin-bottom: 34px; padding: 0 16px; border: 1px solid #F0F0F0; border-radius: 6px; background: #EDF2F6; color: #A6A6A6; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
 .account-personal-form input:last-of-type { margin-bottom: 28px; }
 .account-personal-form input:focus { outline: 2px solid rgba(0, 172, 102, .2); border-color: var(--green); }
 .account-personal-form input::placeholder { color: #A6A6A6; opacity: 1; }
@@ -114,7 +114,7 @@
     .library-empty-row .library-empty { display: block; width: min(333px, 100%); height: 120px; margin: 0 auto; }
 }
 
-.book-edit-page { box-sizing: border-box; width: 100%; flex: 1; padding: 78px 0 70px; }
+.book-edit-page { box-sizing: border-box; width: 100%; flex: 1; padding: 54px 0 70px; }
 .book-edit-back-link { display: block; width: min(1141px, 100%); margin: 0 auto 12px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-weight: 300; line-height: 19px; text-decoration: none; }
 .book-edit-back-link:hover { text-decoration: underline; }
 .book-edit-page-title { width: min(1141px, 100%); margin: 0 auto 20px; color: #000000; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 400; line-height: 32px; text-align: left; }
@@ -124,16 +124,17 @@
 .book-edit-form > input[type="hidden"] { display: none; }
 .book-edit-fields { grid-column: 2; grid-row: 1; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; width: 442px; max-width: 100%; height: 100%; min-height: 0; }
 .book-edit-field { box-sizing: border-box; display: flex; flex-direction: column; width: 435px; max-width: 100%; height: 77px; }
-.book-edit-field label { display: block; box-sizing: border-box; width: 100%; height: 27px; margin: 0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 17px; text-align: left; }
+.book-edit-field label { display: block; box-sizing: border-box; width: 100%; height: 27px; margin: 0; color: #A6A6A6; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 17px; text-align: left; }
 .book-edit-field input, .book-edit-field select { box-sizing: border-box; width: 100%; height: 50px; flex: 0 0 50px; margin: 0; padding: 0 14px; border: 1px solid #d7ded8; border-radius: 6px; outline: none; background: #F0F0F0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; }
 .book-edit-field input:focus, .book-edit-field select:focus, .book-edit-field textarea:focus { border-color: var(--green); outline: 2px solid rgba(0, 172, 102, .16); }
 .book-edit-comment-field { height: 383px; }
 .book-edit-field textarea { box-sizing: border-box; width: 100%; height: 356px; flex: 0 0 356px; margin: 0; padding: 12px 14px; resize: none; border: 1px solid #d7ded8; border-radius: 6px; outline: none; background: #F0F0F0; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; line-height: 1.5; }
 .book-edit-submit { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 322px; height: 63px; min-height: 63px; margin: 0; padding: 0 20px; border: 0; border-radius: 10px; cursor: pointer; }
 .book-edit-photo-panel { grid-column: 1; grid-row: 1; align-self: start; box-sizing: border-box; display: flex; flex-direction: column; width: 488px; max-width: 100%; padding: 0 0 40px; }
+.book-edit-photo-label { box-sizing: border-box; height: 17px; margin: 0 0 10px; color: #A6A6A6; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 17px; text-align: left; }
 .current-book-image { box-sizing: border-box; display: block; width: 100%; height: 488px; min-height: 0; flex: 0 0 488px; margin: 0; object-fit: cover; background: #FAF9F7; }
 .book-edit-photo-empty { box-sizing: border-box; display: grid; height: 488px; flex: 0 0 488px; place-items: center; background: #FAF9F7; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; }
-.book-edit-photo-link { align-self: flex-end; margin-top: 12px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; text-decoration: underline; cursor: pointer; }
+.book-edit-photo-link { align-self: flex-end; margin-top: 12px; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0; text-decoration: underline; cursor: pointer; }
 
 @media (max-width: 900px) {
     .book-edit-page { padding: 55px 0 50px; }

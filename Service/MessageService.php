@@ -17,6 +17,50 @@ final class MessageService
         return $this->messageManager->getConversationsForUser($userId);
     }
 
+    /**
+     * Exemples d'affichage utilisés lorsque le compte n'a encore aucune conversation.
+     * Ces entrées sont fictives et ne sont jamais enregistrées dans la base.
+     * @return array<int, array{key: string, pseudo: string, avatarPath: string, time: string, lastMessage: string}>
+     */
+    public function getDemoConversations(): array
+    {
+        return [
+            [
+                'key' => 'alexlecture',
+                'pseudo' => 'Alexlecture',
+                'avatarPath' => 'public/images/avatar_04.jpg',
+                'time' => '15:43',
+                'lastMessage' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor',
+            ],
+            [
+                'key' => 'nathalire',
+                'pseudo' => 'Nathalire',
+                'avatarPath' => 'public/images/avatar_05.jpg',
+                'time' => '20.08',
+                'lastMessage' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor',
+            ],
+            [
+                'key' => 'sas634',
+                'pseudo' => 'Sas634',
+                'avatarPath' => 'public/images/avatar_06.jpeg',
+                'time' => '15.08',
+                'lastMessage' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor',
+            ],
+        ];
+    }
+
+    /** @return array{key: string, pseudo: string, avatarPath: string, time: string, lastMessage: string}|null */
+    public function getDemoConversation(string $key): ?array
+    {
+        foreach ($this->getDemoConversations() as $conversation) {
+            if ($conversation['key'] === $key) {
+                return $conversation;
+            }
+        }
+
+        return null;
+    }
+
     public function getConversation(int $conversationId, int $userId): ?Conversation
     {
         return $this->messageManager->getConversationForUser($conversationId, $userId);

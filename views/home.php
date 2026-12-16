@@ -68,7 +68,7 @@ require __DIR__ . '/partials/head.php';
             </picture>
         </figure>
 
-        <section class="values-section" aria-labelledby="values-title">
+        <div class="values-section">
             <article class="section-wrap values-article">
                 <h2 id="values-title">Nos valeurs</h2>
                 <div class="values-copy">
@@ -78,7 +78,7 @@ require __DIR__ . '/partials/head.php';
                 </div>
                 <p class="values-signature"><span>L'équipe de Tom Troc</span><img src="public/images/green-heart.svg" alt="" aria-hidden="true"></p>
             </article>
-        </section>
+        </div>
     </main>
 
     <?php require __DIR__ . '/partials/footer.php'; ?>

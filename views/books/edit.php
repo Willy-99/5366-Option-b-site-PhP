@@ -11,7 +11,7 @@ require __DIR__ . '/../partials/head.php';
         <a class="book-edit-back-link" href="index.php?page=compte">← Retour</a>
         <h1 class="book-edit-page-title" id="edit-book-title">Modifier les informations</h1>
 
-        <section class="account-card book-edit-card" aria-labelledby="edit-book-title">
+        <div class="account-card book-edit-card">
 
             <?php if ($errors !== []): ?>
                 <ul class="form-errors book-edit-errors" role="alert">
@@ -53,8 +53,9 @@ require __DIR__ . '/../partials/head.php';
                 </div>
 
                 <div class="book-edit-photo-panel">
+                    <label class="book-edit-photo-label" for="book-image">Photo</label>
                     <?php if ($livre->getImagePath() !== null): ?>
-                        <img class="current-book-image" src="<?= htmlspecialchars($livre->getImagePath(), ENT_QUOTES, 'UTF-8') ?>" alt="Couverture actuelle de <?= htmlspecialchars($livre->getTitle(), ENT_QUOTES, 'UTF-8') ?>">
+                        <img class="current-book-image" src="<?= htmlspecialchars(str_replace(' ', '%20', $livre->getImagePath()), ENT_QUOTES, 'UTF-8') ?>" alt="Couverture actuelle de <?= htmlspecialchars($livre->getTitle(), ENT_QUOTES, 'UTF-8') ?>">
                     <?php else: ?>
                         <div class="book-edit-photo-empty" aria-label="Aucune photo pour ce livre">Aucune photo</div>
                     <?php endif; ?>
@@ -62,7 +63,7 @@ require __DIR__ . '/../partials/head.php';
                     <input id="book-image" class="visually-hidden" name="image" type="file" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp">
                 </div>
             </form>
-        </section>
+        </div>
     </main>
 
     <?php require __DIR__ . '/../partials/footer.php'; ?>

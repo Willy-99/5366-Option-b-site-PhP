@@ -48,6 +48,7 @@ final class Conversation extends AbstractEntity
     public function getOtherPseudo(): string
     { 
         return $this->otherPseudo;
+    }
     
     public function setOtherAvatarPath(?string $otherAvatarPath): void
     { 

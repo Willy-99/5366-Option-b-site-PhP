@@ -48,7 +48,7 @@ require __DIR__ . '/../partials/head.php';
                 <hr class="account-divider">
 
                 <div class="account-profile-summary">
-                    <h1><?= htmlspecialchars($user->getPseudo(), ENT_QUOTES, 'UTF-8') ?></h1>
+                    <h2><?= htmlspecialchars($user->getPseudo(), ENT_QUOTES, 'UTF-8') ?></h2>
                     <p class="account-joined">Membre depuis <?= htmlspecialchars($memberSince, ENT_QUOTES, 'UTF-8') ?></p>
                     <p class="account-library-label">Bibliothèque</p>
                     <p class="account-library-count">
@@ -119,7 +119,7 @@ require __DIR__ . '/../partials/head.php';
                                 <tr>
                                     <td>
                                         <?php if ($book->getImagePath() !== null): ?>
-                                            <img class="library-book-photo" src="<?= htmlspecialchars($book->getImagePath(), ENT_QUOTES, 'UTF-8') ?>" alt="">
+                                            <img class="library-book-photo" src="<?= htmlspecialchars(str_replace(' ', '%20', $book->getImagePath()), ENT_QUOTES, 'UTF-8') ?>" alt="">
                                         <?php else: ?>
                                             <span class="library-book-photo library-book-photo-fallback" aria-label="Pas de photo">—</span>
                                         <?php endif; ?>
