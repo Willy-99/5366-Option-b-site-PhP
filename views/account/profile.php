@@ -26,6 +26,8 @@ require __DIR__ . '/../partials/head.php';
             <p class="<?= htmlspecialchars($flashClass, ENT_QUOTES, 'UTF-8') ?> account-flash" role="status"><?= htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8') ?></p>
         <?php endif; ?>
 
+        <h1 class="account-page-title">Mon compte</h1>
+
         <div class="account-layout">
             <section class="account-card account-identity-card" aria-label="Mon profil public">
                 <div class="account-avatar-area">
@@ -124,7 +126,7 @@ require __DIR__ . '/../partials/head.php';
                                     </td>
                                     <td><a class="library-book-title" href="index.php?page=livre&amp;id=<?= $book->getId() ?>"><?= htmlspecialchars($book->getTitle(), ENT_QUOTES, 'UTF-8') ?></a></td>
                                     <td><?= htmlspecialchars($book->getAuthor(), ENT_QUOTES, 'UTF-8') ?></td>
-                                    <td><p class="library-book-description"><?= htmlspecialchars($book->getDescription() ?: '—', ENT_QUOTES, 'UTF-8') ?></p></td>
+                                    <td><p class="library-book-description"><span class="library-book-description-text"><?= htmlspecialchars($book->getDescription() ?: '—', ENT_QUOTES, 'UTF-8') ?></span></p></td>
                                     <td>
                                         <?php $isBookAvailable = $book->getStatus() === 'available'; ?>
                                         <div class="availability-actions">

@@ -56,21 +56,31 @@
 .public-profile-layout .public-profile-heading .public-profile-message-button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: min(269px, 100%); height: 63px; margin: 27px 0 0; padding: 0 16px; border-radius: 10px; text-align: center; }
 .public-profile-desktop-library { display: block; }
 .public-profile-mobile-library { display: none; }
-.public-profile-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: 'Inter', Arial, sans-serif; }
-.public-profile-table th { height: 40px; padding: 0 7px; background: #f6f7f6; color: var(--dark-grey); font-size: 8px; font-weight: 600; text-align: left; text-transform: uppercase; }
-.public-profile-table td { height: 112px; padding: 8px 7px; color: var(--dark-grey); font-size: 10px; vertical-align: middle; }
+.public-profile-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-family: 'Inter', Arial, sans-serif; }
+.public-profile-table thead,
+.public-profile-table thead tr { height: 54px; }
+.public-profile-table th { box-sizing: border-box; height: 54px; max-height: 54px; padding: 0 7px; background: transparent; color: #292929; font-size: 8px; font-weight: 600; line-height: 1; text-align: left; text-transform: uppercase; vertical-align: middle; }
+.public-profile-table th:first-child { text-align: center; }
+.public-profile-table td { height: 130px; padding: 8px 7px; color: #292929; font-size: 12px; font-weight: 400; vertical-align: middle; }
+.public-profile-table tbody tr { height: 138px; }
+.public-profile-table tbody tr:last-child { height: 130px; }
+.public-profile-table tbody tr td { border-bottom: 8px solid #FFFFFF; }
+.public-profile-table tbody tr:first-child { height: 139px; }
+.public-profile-table tbody tr:first-child td { border-top: 1px solid #F5F3EF; }
+.public-profile-table tbody tr:last-child td { border-bottom: 0; }
 .public-profile-table tbody tr:nth-child(even) { background: #edf2f6; }
 .public-profile-table tbody tr:nth-child(odd) { background: #FFFFFF; }
-.public-profile-table th:nth-child(1), .public-profile-table td:nth-child(1) { width: 14%; }
-.public-profile-table th:nth-child(2), .public-profile-table td:nth-child(2) { width: 20%; }
-.public-profile-table th:nth-child(3), .public-profile-table td:nth-child(3) { width: 20%; }
-.public-profile-table th:nth-child(4), .public-profile-table td:nth-child(4) { width: 128px; }
+.public-profile-table th:nth-child(1), .public-profile-table td:nth-child(1) { width: 20%; text-align: center; }
+.public-profile-table th:nth-child(2), .public-profile-table td:nth-child(2) { width: 22%; }
+.public-profile-table th:nth-child(3), .public-profile-table td:nth-child(3) { width: 22%; }
+.public-profile-table th:nth-child(4), .public-profile-table td:nth-child(4) { width: 36%; }
 .public-profile-table td:nth-child(4) { padding-right: 0; padding-left: 0; }
-.public-profile-table-image { display: block; width: 78px; height: 78px; object-fit: cover; }
+.public-profile-table-image { display: block; width: 78px; height: 78px; margin-inline: auto; object-fit: cover; }
 .public-profile-table-image-fallback { display: grid; place-items: center; background: #e8eee8; color: var(--grey); font-size: 16px; }
-.public-profile-table-title { color: var(--dark-grey); font-weight: 600; }
+.public-profile-table-title { color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-weight: 400; }
 .public-profile-table-title:hover { color: var(--green-dark); text-decoration: underline; }
-.public-profile-table-description { display: -webkit-box; width: 128px; max-width: 100%; max-height: 62px; margin: 0; overflow: hidden; color: var(--muted); font-style: italic; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.public-profile-table-description { display: flex; align-items: center; width: 128px; max-width: 100%; height: 62px; margin: 0; overflow: hidden; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-style: italic; font-weight: 400; line-height: 1; }
+.public-profile-table-description-text { display: -webkit-box; width: 100%; max-height: 48px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 
 @media (max-width: 700px) {
     .public-profile-desktop-library { display: none; }

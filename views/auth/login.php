@@ -32,10 +32,10 @@ require __DIR__ . '/../partials/head.php';
                         <input id="password" name="password" type="password" autocomplete="current-password" required>
                     </div>
 
-                    <button class="button button-green auth-submit" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+                    <button class="button button-green auth-submit" type="submit">Se connecter</button>
                 </form>
 
-                <p class="auth-switch">Pas encore de compte ? <a href="index.php?page=inscription">Créer un compte</a></p>
+                <p class="auth-switch">Pas de compte ? <a href="index.php?page=inscription">Inscrivez-vous</a></p>
             </div>
 
             <div class="auth-photo">

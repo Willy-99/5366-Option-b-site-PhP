@@ -80,7 +80,7 @@ if ($user->getCreatedAt() !== null) {
                                     </td>
                                     <td><a class="public-profile-table-title" href="index.php?page=livre&amp;id=<?= $book->getId() ?>"><?= htmlspecialchars($book->getTitle(), ENT_QUOTES, 'UTF-8') ?></a></td>
                                     <td><?= htmlspecialchars($book->getAuthor(), ENT_QUOTES, 'UTF-8') ?></td>
-                                    <td><p class="public-profile-table-description"><?= htmlspecialchars($book->getDescription() ?: '—', ENT_QUOTES, 'UTF-8') ?></p></td>
+                                    <td><p class="public-profile-table-description"><span class="public-profile-table-description-text"><?= htmlspecialchars($book->getDescription() ?: '—', ENT_QUOTES, 'UTF-8') ?></span></p></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
