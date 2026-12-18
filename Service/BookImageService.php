@@ -67,7 +67,8 @@ final class BookImageService
         $uploadDirectory = realpath(dirname(__DIR__) . '/public/uploads');
         $filePath = realpath(dirname(__DIR__) . '/' . $relativePath);
 
-        if ($projectRoot === false || $uploadDirectory === false || $filePath === false
+        if (
+            $projectRoot === false || $uploadDirectory === false || $filePath === false
             || !str_starts_with($filePath, $uploadDirectory . DIRECTORY_SEPARATOR)
             || !is_file($filePath)
         ) {

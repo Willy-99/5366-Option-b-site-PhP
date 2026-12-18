@@ -189,8 +189,7 @@ final class MessageController
         array $conversations,
         array $demoConversations,
         ?array $demoConversation
-    ): void
-    {
+    ): void {
         $view = new View('Messagerie - TomTroc', 'messagerie');
         $view->render('messages/inbox', [
             'user' => $user,

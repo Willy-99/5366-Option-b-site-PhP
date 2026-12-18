@@ -29,10 +29,10 @@ require __DIR__ . '/partials/head.php';
             </div>
 
             <div class="book-grid home-book-grid">
-                <?php if ($livres === []): ?>
+                <?php if ($livres === []) : ?>
                     <p class="empty-results">Aucun livre n’a encore été proposé à l’échange.</p>
-                <?php else: ?>
-                    <?php foreach ($livres as $livre): ?>
+                <?php else : ?>
+                    <?php foreach ($livres as $livre) : ?>
                         <?php require __DIR__ . '/partials/book-card.php'; ?>
                     <?php endforeach; ?>
                 <?php endif; ?>

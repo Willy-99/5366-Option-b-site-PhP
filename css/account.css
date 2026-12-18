@@ -20,12 +20,12 @@
 .account-personal-card { padding: 0 116px 36px; }
 .account-personal-card h2 { margin: 36px 0 26px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 400; }
 .account-personal-form { width: 322px; max-width: 100%; margin-left: 0; display: flex; flex-direction: column; }
-.account-personal-form label { margin: 0 0 9px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
-.account-personal-form input { width: 100%; height: 50px; margin-bottom: 34px; padding: 0 16px; border: 1px solid #F0F0F0; border-radius: 6px; background: #EDF2F6; color: #A6A6A6; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
+.account-personal-form label { margin: 0 0 9px; color: #A6A6A5; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
+.account-personal-form input { width: 100%; height: 50px; margin-bottom: 34px; padding: 0 16px; border: 1px solid #F0F0F0; border-radius: 6px; background: #EDF2F6; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
 .account-personal-form input:last-of-type { margin-bottom: 28px; }
 .account-personal-form input:focus { outline: 2px solid rgba(0, 172, 102, .2); border-color: var(--green); }
-.account-personal-form input::placeholder { color: #A6A6A6; opacity: 1; }
-.account-personal-form .account-save-button { box-sizing: border-box; width: 150px; height: 63px; min-height: 63px; border-radius: 10px; align-self: flex-start; margin-top: 4px; padding: 0; border: 1px solid var(--green); background: var(--light-grey); color: var(--green); }
+.account-personal-form input::placeholder { color: #292929; opacity: 1; }
+.account-personal-form .account-save-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: min(269px, 100%); height: 63px; min-height: 63px; border-radius: 10px; align-self: flex-start; margin-top: 4px; padding: 22px 38px; border: 1px solid var(--green); background: var(--light-grey); color: var(--green); }
 .account-personal-form .account-save-button:hover { border-color: var(--button-green-dark); background: var(--button-green-dark); color: #FFFFFF; }
 .account-save-button { width: 100%; min-height: 56px; margin-top: 4px; padding: 16px 25px; border: 0; cursor: pointer; }
 .account-flash { margin: 0 auto 18px; width: min(1135px, 100%); }
@@ -76,7 +76,7 @@
     .account-main { padding-top: 55px; }
     .account-layout { grid-template-columns: minmax(0, 1fr); }
     .account-card { min-height: auto; }
-    .account-identity-card { display: flex; height: auto; min-height: auto; padding: 32px 22px; }
+    .account-identity-card { display: flex; flex-direction: column; height: auto; min-height: auto; padding: 32px 22px; }
     .account-divider { margin: 22px 0; }
     .account-personal-card { padding: 34px 28px; }
     .account-personal-card h2 { margin: 36px 0 26px; }
@@ -84,31 +84,45 @@
 }
 
 @media (max-width: 700px) {
-    .account-main { width: 92%; padding: 30px 0 46px; }
+    .account-main { width: calc(100% - 42px); padding: 89px 0 46px; }
+    .account-page-title { margin: 0 auto 40px; }
+    .account-identity-card { padding: 48px 22px 37px; }
+    .account-identity-card .avatar-edit-form { margin-top: 8px; }
+    .account-identity-card .account-divider { max-width: 100%; margin: 48px 0; }
+    .account-identity-card .account-profile-summary { display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .account-identity-card .account-profile-summary h2 { margin: 0 0 17px; }
+    .account-identity-card .account-joined { margin: 0 0 21px; white-space: normal; }
+    .account-identity-card .account-library-label { margin: 0 0 6px; }
+    .account-identity-card .account-library-count { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; }
+    .account-personal-card { padding: 40px 28px 48px; }
+    .account-personal-card h2 { margin: 0 0 22px; }
+    .account-personal-form { gap: 22px; }
+    .account-personal-form label, .account-personal-form input, .account-personal-form input:last-of-type { margin: 0; }
+    .account-personal-form .account-save-button { margin-top: 0; }
     .account-personal-form .account-save-button { align-self: center; }
-    .account-layout { gap: 16px; }
-    .account-library-card { min-height: auto; margin-top: 20px; padding: 24px 0; }
+    .account-layout { gap: 32px; }
+    .account-library-card { min-height: auto; margin-top: 20px; padding: 0; background: transparent; box-shadow: none; }
     .library-errors { margin-right: 16px; margin-left: 16px; }
     .library-table-wrap { max-height: none; overflow: visible; }
     .library-table { display: block; width: 100%; min-width: 0; border-collapse: separate; }
     .library-table thead { display: none; }
     .library-table tbody { display: block; width: 100%; }
-    .library-table tbody tr { position: relative; box-sizing: border-box; display: grid; grid-template-columns: 79px minmax(0, 1fr); grid-template-rows: 79px 62px 18px; align-content: space-between; column-gap: 12px; row-gap: 0; width: min(333px, 100%); height: 327px; margin: 0 auto 16px; padding: 55px; border-radius: 20px; background: var(--light-grey); }
+    .library-table tbody tr, .library-table tbody tr:last-child { position: relative; box-sizing: border-box; display: grid; grid-template-columns: 79px minmax(0, 1fr); grid-template-rows: 79px 62px 18px; align-content: space-between; column-gap: 12px; row-gap: 0; width: 100%; height: 327px; margin: 0 auto 16px; padding: 52px 56px; border: 1px solid #F5F3EF; border-radius: 20px; background: #FFFFFF; }
     .library-table tbody tr td { border: 0; }
-    .library-table tbody tr:nth-child(even), .library-table tbody tr:nth-child(odd) { background: var(--light-grey); }
+    .library-table tbody tr:nth-child(even), .library-table tbody tr:nth-child(odd) { background: #FFFFFF; }
     .library-table td { display: block; width: auto !important; min-height: 0; padding: 0; font-size: 11px; }
     .library-table td:nth-child(1) { grid-column: 1; grid-row: 1; }
-    .library-table td:nth-child(2) { position: absolute; top: 55px; right: 55px; left: 146px; overflow: hidden; }
-    .library-table td:nth-child(3) { position: absolute; top: 81px; right: 55px; left: 146px; overflow: hidden; }
+    .library-table td:nth-child(2) { position: absolute; top: 52px; right: 56px; left: 147px; overflow: hidden; }
+    .library-table td:nth-child(3) { position: absolute; top: 78px; right: 56px; left: 147px; overflow: hidden; }
     .library-table td:nth-child(4) { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
-    .library-table td:nth-child(5) { position: absolute; top: 106px; left: 146px; }
+    .library-table td:nth-child(5) { position: absolute; top: 103px; left: 147px; }
     .library-table td:nth-child(6) { grid-column: 1 / -1; grid-row: 3; }
     .library-book-photo { width: 79px; height: 79px; border-radius: 2px; }
     .library-book-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
-    .library-book-description { display: block; width: 220px; height: 62px; overflow: hidden; color: #292929; font-size: 12px; font-weight: 400; line-height: 1; }
+    .library-book-description { display: block; width: 100%; height: 62px; overflow: hidden; color: #292929; font-size: 12px; font-weight: 400; line-height: 1; }
     .library-book-description-text { max-height: 36px; -webkit-line-clamp: 3; }
     .availability-button { box-sizing: border-box; width: 70.62px; height: 18.4px; min-height: 18.4px; padding: 0 5px; font-size: 8px; white-space: nowrap; }
-    .library-row-actions { justify-content: center; gap: 24px; }
+    .library-row-actions { justify-content: flex-start; gap: 24px; padding-left: 5px; }
     .library-row-actions a, .library-row-actions button { font-size: 11px; }
     .library-empty-row { display: block !important; width: 100% !important; height: auto !important; min-height: 0; margin: 0; padding: 0; background: transparent !important; }
     .library-empty-row .library-empty { display: block; width: min(333px, 100%); height: 120px; margin: 0 auto; }
@@ -118,6 +132,7 @@
 .book-edit-back-link { display: block; width: min(1141px, 100%); margin: 0 auto 12px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-weight: 300; line-height: 19px; text-decoration: none; }
 .book-edit-back-link:hover { text-decoration: underline; }
 .book-edit-page-title { width: min(1141px, 100%); margin: 0 auto 20px; color: #000000; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 400; line-height: 32px; text-align: left; }
+.book-edit-title-break { display: none; }
 .book-edit-card { box-sizing: border-box; display: flex; flex-direction: column; width: min(1141px, 100%); height: 941px; min-height: 0; margin: 0 auto; padding: 57px 55px 58px; border-radius: 20px; background: #FFFFFF; }
 .book-edit-errors { width: 100%; margin: 0 0 16px; }
 .book-edit-form { box-sizing: border-box; display: grid; flex: 1 1 826px; grid-template-columns: 488px 442px; grid-template-rows: minmax(0, 1fr); align-items: start; column-gap: 100px; width: 100%; min-height: 0; margin: 0; }
@@ -137,13 +152,15 @@
 .book-edit-photo-link { align-self: flex-end; margin-top: 12px; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0; text-decoration: underline; cursor: pointer; }
 
 @media (max-width: 900px) {
-    .book-edit-page { padding: 55px 0 50px; }
+    .book-edit-page { padding: 55px 0 80px; }
     .book-edit-back-link, .book-edit-page-title { width: min(335px, calc(100% - 40px)); }
     .book-edit-page-title { margin-bottom: 20px; }
-    .book-edit-card { width: min(375px, 100%); height: 1413px; margin: 0 auto; padding: 22px 20px; border-radius: 20px; background: #FFFFFF; }
+    .book-edit-title-break { display: inline; }
+    .book-edit-card { width: min(375px, 100%); height: auto; margin: 0 auto; padding: 22px 20px 47px; border-radius: 20px; background: #FFFFFF; }
     .book-edit-form { flex: 0 0 auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 30px; width: 100%; height: auto; }
     .book-edit-fields { grid-column: 1; grid-row: 2; width: 100%; height: auto; gap: 22px; }
     .book-edit-field { width: 100%; }
+    .book-edit-field input, .book-edit-field select, .book-edit-field textarea { background: #EDF2F6; border: 1px solid #F0F0F0; }
     .book-edit-comment-field { height: 383px; }
     .book-edit-submit { width: min(335px, 100%); align-self: center; margin-inline: auto; }
     .book-edit-photo-panel { grid-column: 1; grid-row: 1; width: min(488px, 100%); height: auto; margin: 0 auto; padding-right: 0; padding-left: 0; }

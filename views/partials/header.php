@@ -18,7 +18,7 @@
 
         <div class="header-actions">
         <a class="header-login <?= $currentPage === 'messagerie' ? 'is-current' : '' ?>" href="index.php?page=messagerie" <?= $currentPage === 'messagerie' ? 'aria-current="page"' : '' ?>>
-	<svg class="header-icon message-icon"
+    <svg class="header-icon message-icon"
         width="15"
         height="14"
         viewBox="0 0 15 14"
@@ -26,12 +26,12 @@
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true">
         <mask id="stroke0_41656_382" fill="white">
-		    <path d="M12.7648 11.1293C14.1447 9.95044 15 8.31177 15 6.5C15 2.91016 11.6421 0 7.5 0C3.35791 0 0 2.91016 0 6.5C0 10.0898 3.35791 13 7.5 13C8.74377 13 9.91675 12.7375 10.9493 12.2732C10.9642 12.2863 10.9808 12.2983 10.999 12.3088L12.349 13.0883C12.5491 13.2037 12.7991 13.0593 12.7991 12.8284V11.2695C12.7991 11.2178 12.7865 11.1704 12.7648 11.1293Z"/>
-	    </mask>
-	    <path d="M15 6.5C15 8.31177 14.1447 9.95044 12.7648 11.1293C12.7865 11.1704 12.7991 11.2178 12.7991 11.2695V12.8284C12.7991 13.0593 12.5491 13.2037 12.349 13.0883L10.999 12.3088C10.9808 12.2983 10.9642 12.2863 10.9493 12.2732C9.91675 12.7375 8.74377 13 7.5 13C3.35791 13 0 10.0898 0 6.5C0 2.91016 3.35791 0 7.5 0C11.6421 0 15 2.91016 15 6.5Z" stroke-width="1.42" stroke="#292929" mask="url(#stroke0_41656_382)"/>
+            <path d="M12.7648 11.1293C14.1447 9.95044 15 8.31177 15 6.5C15 2.91016 11.6421 0 7.5 0C3.35791 0 0 2.91016 0 6.5C0 10.0898 3.35791 13 7.5 13C8.74377 13 9.91675 12.7375 10.9493 12.2732C10.9642 12.2863 10.9808 12.2983 10.999 12.3088L12.349 13.0883C12.5491 13.2037 12.7991 13.0593 12.7991 12.8284V11.2695C12.7991 11.2178 12.7865 11.1704 12.7648 11.1293Z"/>
+        </mask>
+        <path d="M15 6.5C15 8.31177 14.1447 9.95044 12.7648 11.1293C12.7865 11.1704 12.7991 11.2178 12.7991 11.2695V12.8284C12.7991 13.0593 12.5491 13.2037 12.349 13.0883L10.999 12.3088C10.9808 12.2983 10.9642 12.2863 10.9493 12.2732C9.91675 12.7375 8.74377 13 7.5 13C3.35791 13 0 10.0898 0 6.5C0 2.91016 3.35791 0 7.5 0C11.6421 0 15 2.91016 15 6.5Z" stroke-width="1.42" stroke="#292929" mask="url(#stroke0_41656_382)"/>
     </svg>
     Messagerie
-    <?php if (($messageUnreadCount ?? 0) > 0): ?>
+    <?php if (($messageUnreadCount ?? 0) > 0) : ?>
         <span class="message-count" role="status" aria-label="<?= (int) $messageUnreadCount ?> messages non lus"><?= (int) $messageUnreadCount ?></span>
     <?php endif; ?>
 </a>
@@ -50,12 +50,12 @@
         </svg>
         Mon compte
     </a>
-        <?php if (!empty($_SESSION['user_id'])): ?>
+        <?php if (!empty($_SESSION['user_id'])) : ?>
             <form class="header-logout-form header-connection" action="index.php?page=deconnexion" method="post">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((new CsrfService())->getToken(), ENT_QUOTES, 'UTF-8') ?>">
                 <button class="header-login header-logout" type="submit">Déconnexion</button>
             </form>
-        <?php else: ?>
+        <?php else : ?>
             <a class="header-login header-connection <?= $currentPage === 'connexion' ? 'is-current' : '' ?>" href="index.php?page=connexion" <?= $currentPage === 'connexion' ? 'aria-current="page"' : '' ?>>Connexion</a>
         <?php endif; ?>
         </div>

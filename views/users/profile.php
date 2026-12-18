@@ -23,9 +23,9 @@ if ($user->getCreatedAt() !== null) {
         <div class="public-profile-layout">
         <section class="public-profile-heading" aria-label="Carte membre">
             <div class="public-profile-avatar">
-                <?php if ($user->getAvatarPath() !== null): ?>
+                <?php if ($user->getAvatarPath() !== null) : ?>
                     <img src="<?= htmlspecialchars($user->getAvatarPath(), ENT_QUOTES, 'UTF-8') ?>" alt="">
-                <?php else: ?>
+                <?php else : ?>
                     <span aria-hidden="true"><?= htmlspecialchars(strtoupper(substr($user->getPseudo(), 0, 1)), ENT_QUOTES, 'UTF-8') ?></span>
                 <?php endif; ?>
             </div>
@@ -45,9 +45,9 @@ if ($user->getCreatedAt() !== null) {
                 </p>
             </div>
 
-            <?php if ($isOwnProfile): ?>
+            <?php if ($isOwnProfile) : ?>
                 <a class="button button-light public-profile-message-button" href="index.php?page=compte">Modifier mon profil</a>
-            <?php else: ?>
+            <?php else : ?>
                 <a class="button button-light public-profile-message-button" href="index.php?page=messagerie&amp;destinataire_id=<?= $user->getId() ?>">Écrire un message</a>
             <?php endif; ?>
         </section>
@@ -55,9 +55,9 @@ if ($user->getCreatedAt() !== null) {
         <section class="public-profile-books section-wrap" aria-labelledby="public-profile-books-title">
             <h2 class="visually-hidden" id="public-profile-books-title">Bibliothèque de <?= htmlspecialchars($user->getPseudo(), ENT_QUOTES, 'UTF-8') ?></h2>
 
-            <?php if ($books === []): ?>
+            <?php if ($books === []) : ?>
                 <p class="empty-results">Aucun livre disponible pour le moment.</p>
-            <?php else: ?>
+            <?php else : ?>
                 <div class="public-profile-desktop-library">
                     <table class="public-profile-table">
                         <thead>
@@ -69,12 +69,12 @@ if ($user->getCreatedAt() !== null) {
                             </tr>
                         </thead>
                         <tbody>
-                            <?php foreach ($books as $book): ?>
+                            <?php foreach ($books as $book) : ?>
                                 <tr>
                                     <td>
-                                        <?php if ($book->getImagePath() !== null): ?>
+                                        <?php if ($book->getImagePath() !== null) : ?>
                                             <img class="public-profile-table-image" src="<?= htmlspecialchars(str_replace(' ', '%20', $book->getImagePath()), ENT_QUOTES, 'UTF-8') ?>" alt="">
-                                        <?php else: ?>
+                                        <?php else : ?>
                                             <span class="public-profile-table-image public-profile-table-image-fallback" aria-label="Pas de photo">—</span>
                                         <?php endif; ?>
                                     </td>
@@ -88,13 +88,13 @@ if ($user->getCreatedAt() !== null) {
                 </div>
                 <div class="public-profile-mobile-library">
                     <div class="book-grid">
-                    <?php foreach ($books as $book): ?>
+                    <?php foreach ($books as $book) : ?>
                         <a class="book-card-link" href="index.php?page=livre&amp;id=<?= $book->getId() ?>" aria-label="Voir le détail de <?= htmlspecialchars($book->getTitle(), ENT_QUOTES, 'UTF-8') ?>">
                             <article class="book-card">
                                 <div class="cover cover-<?= htmlspecialchars($book->getCoverColor(), ENT_QUOTES, 'UTF-8') ?>">
-                                    <?php if ($book->getImagePath() !== null): ?>
+                                    <?php if ($book->getImagePath() !== null) : ?>
                                         <img class="cover-image" src="<?= htmlspecialchars(str_replace(' ', '%20', $book->getImagePath()), ENT_QUOTES, 'UTF-8') ?>" alt="Couverture du livre <?= htmlspecialchars($book->getTitle(), ENT_QUOTES, 'UTF-8') ?>" loading="lazy">
-                                    <?php else: ?>
+                                    <?php else : ?>
                                         <span class="cover-label"><?= htmlspecialchars($book->getGenre(), ENT_QUOTES, 'UTF-8') ?></span>
                                         <span class="cover-title"><?= htmlspecialchars($book->getTitle(), ENT_QUOTES, 'UTF-8') ?></span>
                                         <span class="cover-author"><?= htmlspecialchars($book->getAuthor(), ENT_QUOTES, 'UTF-8') ?></span>

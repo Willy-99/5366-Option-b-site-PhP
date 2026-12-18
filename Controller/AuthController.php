@@ -91,7 +91,8 @@ final class AuthController
 
     public function logout(): void
     {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+        if (
+            $_SERVER['REQUEST_METHOD'] !== 'POST'
             || !$this->csrfService->isValid($_POST['csrf_token'] ?? null)
         ) {
             http_response_code(403);
@@ -115,7 +116,8 @@ final class AuthController
         $context = $_SESSION['pending_message_context'] ?? null;
         unset($_SESSION['pending_message_context']);
 
-        if (is_array($context)
+        if (
+            is_array($context)
             && isset($context['destinataire_id'], $context['livre_id'])
             && is_int($context['destinataire_id'])
             && is_int($context['livre_id'])

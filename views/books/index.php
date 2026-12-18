@@ -24,20 +24,20 @@ require __DIR__ . '/../partials/head.php';
         </section>
 
         <section class="catalogue section-wrap catalogue-results" aria-label="Résultats du catalogue">
-            <?php if ($searchTerm !== ''): ?>
+            <?php if ($searchTerm !== '') : ?>
                 <div class="section-heading">
                     <h2>Résultats de recherche</h2>
                     <a class="text-link" href="index.php?page=livres">Effacer la recherche <span aria-hidden="true">×</span></a>
                 </div>
-            <?php else: ?>
+            <?php else : ?>
                 <h2 class="visually-hidden">Livres disponibles à l’échange</h2>
             <?php endif; ?>
 
-            <?php if ($livres === []): ?>
+            <?php if ($livres === []) : ?>
                 <p class="empty-results">Aucun livre ne correspond à « <?= htmlspecialchars($searchTerm, ENT_QUOTES, 'UTF-8') ?> ».</p>
-            <?php else: ?>
+            <?php else : ?>
                 <div class="book-grid">
-                    <?php foreach ($livres as $livre): ?>
+                    <?php foreach ($livres as $livre) : ?>
                         <?php require __DIR__ . '/../partials/book-card.php'; ?>
                     <?php endforeach; ?>
                 </div>

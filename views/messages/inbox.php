@@ -56,11 +56,11 @@ $sampleMessages = [
         <section class="messages-layout <?= $mobileConversationOpen ? 'has-active-conversation' : '' ?>" aria-label="Vos conversations">
             <aside class="conversation-list" aria-label="Liste des conversations">
                 <h1>Messagerie</h1>
-                <?php if ($conversations === [] && $demoConversations === []): ?>
+                <?php if ($conversations === [] && $demoConversations === []) : ?>
                     <p class="conversation-empty">Aucune conversation pour le moment. Depuis la fiche d’un livre, vous pouvez contacter son propriétaire.</p>
-                <?php elseif ($conversations === []): ?>
+                <?php elseif ($conversations === []) : ?>
                     <div class="conversation-items">
-                        <?php foreach ($demoConversations as $item): ?>
+                        <?php foreach ($demoConversations as $item) : ?>
                             <a class="conversation-item <?= $item['key'] === $demoKey ? 'is-selected' : '' ?>" href="index.php?page=messagerie&amp;demo_conversation=<?= rawurlencode($item['key']) ?>">
                                 <span class="conversation-avatar" aria-hidden="true"><img src="<?= htmlspecialchars($item['avatarPath'], ENT_QUOTES, 'UTF-8') ?>" alt=""></span>
                                 <span class="conversation-summary">
@@ -73,15 +73,15 @@ $sampleMessages = [
                             </a>
                         <?php endforeach; ?>
                     </div>
-                <?php else: ?>
+                <?php else : ?>
                     <div class="conversation-items">
-                        <?php foreach ($conversations as $item): ?>
+                        <?php foreach ($conversations as $item) : ?>
                             <a class="conversation-item <?= $item->getId() === $selectedId ? 'is-selected' : '' ?>" href="index.php?page=messagerie&amp;conversation_id=<?= $item->getId() ?>">
                                 <span class="conversation-avatar" aria-hidden="true"><img src="<?= htmlspecialchars($avatarFor($item->getOtherAvatarPath(), $item->getOtherPseudo()), ENT_QUOTES, 'UTF-8') ?>" alt=""></span>
                                 <span class="conversation-summary">
                                     <span class="conversation-contact-line">
                                         <span class="conversation-person"><?= htmlspecialchars($item->getOtherPseudo(), ENT_QUOTES, 'UTF-8') ?></span>
-                                        <?php if ($item->getLastMessageAt() !== null): ?>
+                                        <?php if ($item->getLastMessageAt() !== null) : ?>
                                             <time class="conversation-time" datetime="<?= htmlspecialchars($item->getLastMessageAt(), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((new DateTimeImmutable($item->getLastMessageAt()))->format('H:i'), ENT_QUOTES, 'UTF-8') ?></time>
                                         <?php endif; ?>
                                     </span>
@@ -94,18 +94,18 @@ $sampleMessages = [
             </aside>
 
             <section class="conversation-panel" aria-label="Conversation en cours">
-                <?php if ($mobileConversationOpen): ?>
+                <?php if ($mobileConversationOpen) : ?>
                     <a class="mobile-conversation-back" href="index.php?page=messagerie">← Retour</a>
                 <?php endif; ?>
-                <?php if ($errors !== []): ?>
+                <?php if ($errors !== []) : ?>
                     <ul class="form-errors" role="alert">
-                        <?php foreach ($errors as $error): ?>
+                        <?php foreach ($errors as $error) : ?>
                             <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
                         <?php endforeach; ?>
                     </ul>
                 <?php endif; ?>
 
-                <?php if ($peerName !== null): ?>
+                <?php if ($peerName !== null) : ?>
                     <header class="conversation-header">
                         <span class="conversation-avatar" aria-hidden="true"><img src="<?= htmlspecialchars($demoConversation['avatarPath'] ?? $avatarFor($conversation?->getOtherAvatarPath() ?? $recipient?->getAvatarPath(), $peerName), ENT_QUOTES, 'UTF-8') ?>" alt=""></span>
                         <div>
@@ -114,17 +114,17 @@ $sampleMessages = [
                     </header>
 
                     <div class="message-thread" aria-live="polite">
-                        <?php if ($messages === []): ?>
-                            <?php if ($conversation !== null || $demoConversation !== null): ?>
-                                <?php foreach ($sampleMessages as $sample): ?>
+                        <?php if ($messages === []) : ?>
+                            <?php if ($conversation !== null || $demoConversation !== null) : ?>
+                                <?php foreach ($sampleMessages as $sample) : ?>
                                     <?php $sampleDate = new DateTimeImmutable($sample['createdAt']); ?>
                                     <div class="message-bubble <?= $sample['isMine'] ? 'message-mine' : 'message-theirs' ?>">
                                         <div class="message-meta">
-                                            <?php if (!$sample['isMine']): ?>
+                                            <?php if (!$sample['isMine']) : ?>
                                                 <span class="message-sender-avatar" aria-label="Avatar de <?= htmlspecialchars($sample['senderPseudo'], ENT_QUOTES, 'UTF-8') ?>">
-                                                    <?php if ($sample['avatarPath'] !== null): ?>
+                                                    <?php if ($sample['avatarPath'] !== null) : ?>
                                                         <img src="<?= htmlspecialchars($sample['avatarPath'], ENT_QUOTES, 'UTF-8') ?>" alt="">
-                                                    <?php else: ?>
+                                                    <?php else : ?>
                                                         <?= htmlspecialchars(strtoupper(substr($sample['senderPseudo'], 0, 1)), ENT_QUOTES, 'UTF-8') ?>
                                                     <?php endif; ?>
                                                 </span>
@@ -134,21 +134,21 @@ $sampleMessages = [
                                         <div class="message-body"><p><?= htmlspecialchars($sample['body'], ENT_QUOTES, 'UTF-8') ?></p></div>
                                     </div>
                                 <?php endforeach; ?>
-                            <?php else: ?>
+                            <?php else : ?>
                                 <p class="thread-empty">Cette conversation commence ici. Présentez-vous et parlez du livre qui vous intéresse.</p>
                             <?php endif; ?>
-                        <?php else: ?>
-                            <?php foreach ($messages as $message): ?>
+                        <?php else : ?>
+                            <?php foreach ($messages as $message) : ?>
                                 <?php $isMine = $message->getSenderId() === $user->getId(); ?>
                                 <?php $messageDate = $message->getCreatedAt() !== null ? new DateTimeImmutable($message->getCreatedAt()) : null; ?>
                                 <div class="message-bubble <?= $isMine ? 'message-mine' : 'message-theirs' ?>">
                                     <div class="message-meta">
-                                        <?php if (!$isMine): ?>
+                                        <?php if (!$isMine) : ?>
                                             <span class="message-sender-avatar" aria-label="Avatar de <?= htmlspecialchars($message->getSenderPseudo(), ENT_QUOTES, 'UTF-8') ?>">
                                                 <img src="<?= htmlspecialchars($avatarFor($message->getSenderAvatarPath(), $message->getSenderPseudo()), ENT_QUOTES, 'UTF-8') ?>" alt="">
                                             </span>
                                         <?php endif; ?>
-                                        <?php if ($messageDate !== null): ?>
+                                        <?php if ($messageDate !== null) : ?>
                                             <time datetime="<?= htmlspecialchars($messageDate->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($messageDate->format('d.m H:i'), ENT_QUOTES, 'UTF-8') ?></time>
                                         <?php endif; ?>
                                     </div>
@@ -159,22 +159,22 @@ $sampleMessages = [
                     </div>
 
                     <form class="message-compose" action="index.php?page=messagerie" method="post">
-                        <?php if ($demoConversation === null): ?>
+                        <?php if ($demoConversation === null) : ?>
                             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
-                            <?php if ($conversation !== null): ?>
+                            <?php if ($conversation !== null) : ?>
                                 <input type="hidden" name="conversation_id" value="<?= $conversation->getId() ?>">
-                            <?php else: ?>
+                            <?php else : ?>
                                 <input type="hidden" name="destinataire_id" value="<?= $recipient?->getId() ?? 0 ?>">
                                 <input type="hidden" name="livre_id" value="<?= $book?->getId() ?? 0 ?>">
                             <?php endif; ?>
-                        <?php else: ?>
+                        <?php else : ?>
                             <span class="visually-hidden">Conversation de démonstration : l’envoi est désactivé.</span>
                         <?php endif; ?>
                         <label class="visually-hidden" for="message-body">Votre message</label>
                         <textarea id="message-body" name="message" rows="1" maxlength="4000" placeholder="Taper Votre message ici." <?= $demoConversation !== null ? 'disabled' : 'required' ?>><?= htmlspecialchars($messageBody, ENT_QUOTES, 'UTF-8') ?></textarea>
                         <button class="button button-green" type="submit" <?= $demoConversation !== null ? 'disabled title="Envoi désactivé pour cette conversation de démonstration"' : '' ?>>Envoyer</button>
                     </form>
-                <?php else: ?>
+                <?php else : ?>
                     <div class="conversation-placeholder">
                         <span class="placeholder-icon" aria-hidden="true">✉</span>
                         <h2>Vos conversations vous attendent</h2>

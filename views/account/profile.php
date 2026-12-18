@@ -22,7 +22,7 @@ require __DIR__ . '/../partials/head.php';
     <?php require __DIR__ . '/../partials/header.php'; ?>
 
     <main class="account-main">
-        <?php if ($flashMessage !== null): ?>
+        <?php if ($flashMessage !== null) : ?>
             <p class="<?= htmlspecialchars($flashClass, ENT_QUOTES, 'UTF-8') ?> account-flash" role="status"><?= htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8') ?></p>
         <?php endif; ?>
 
@@ -32,9 +32,9 @@ require __DIR__ . '/../partials/head.php';
             <section class="account-card account-identity-card" aria-label="Mon profil public">
                 <div class="account-avatar-area">
                     <div class="account-avatar-frame">
-                        <?php if ($user->getAvatarPath() !== null): ?>
+                        <?php if ($user->getAvatarPath() !== null) : ?>
                             <img class="account-avatar" src="<?= htmlspecialchars($user->getAvatarPath(), ENT_QUOTES, 'UTF-8') ?>" alt="Photo de profil de <?= htmlspecialchars($user->getPseudo(), ENT_QUOTES, 'UTF-8') ?>">
-                        <?php else: ?>
+                        <?php else : ?>
                             <span class="account-avatar-fallback" aria-hidden="true"><?= htmlspecialchars(strtoupper(substr($user->getPseudo(), 0, 1)), ENT_QUOTES, 'UTF-8') ?></span>
                         <?php endif; ?>
                     </div>
@@ -64,9 +64,9 @@ require __DIR__ . '/../partials/head.php';
             <section class="account-card account-personal-card" aria-labelledby="personal-info-title">
                 <h2 id="personal-info-title">Vos informations personnelles</h2>
 
-                <?php if ($profileErrors !== []): ?>
+                <?php if ($profileErrors !== []) : ?>
                     <ul class="form-errors" role="alert">
-                        <?php foreach ($profileErrors as $error): ?>
+                        <?php foreach ($profileErrors as $error) : ?>
                             <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
                         <?php endforeach; ?>
                     </ul>
@@ -91,9 +91,9 @@ require __DIR__ . '/../partials/head.php';
 
         <section class="library-card account-library-card" aria-label="Bibliothèque de l’utilisateur">
 
-            <?php if ($bookErrors !== []): ?>
+            <?php if ($bookErrors !== []) : ?>
                 <ul class="form-errors library-errors" role="alert">
-                    <?php foreach ($bookErrors as $error): ?>
+                    <?php foreach ($bookErrors as $error) : ?>
                         <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
                     <?php endforeach; ?>
                 </ul>
@@ -112,15 +112,15 @@ require __DIR__ . '/../partials/head.php';
                         </tr>
                     </thead>
                     <tbody>
-                        <?php if ($books === []): ?>
+                        <?php if ($books === []) : ?>
                             <tr class="library-empty-row"><td class="library-empty" colspan="6">Ta bibliothèque est vide.</td></tr>
-                        <?php else: ?>
-                            <?php foreach ($books as $book): ?>
+                        <?php else : ?>
+                            <?php foreach ($books as $book) : ?>
                                 <tr>
                                     <td>
-                                        <?php if ($book->getImagePath() !== null): ?>
+                                        <?php if ($book->getImagePath() !== null) : ?>
                                             <img class="library-book-photo" src="<?= htmlspecialchars(str_replace(' ', '%20', $book->getImagePath()), ENT_QUOTES, 'UTF-8') ?>" alt="">
-                                        <?php else: ?>
+                                        <?php else : ?>
                                             <span class="library-book-photo library-book-photo-fallback" aria-label="Pas de photo">—</span>
                                         <?php endif; ?>
                                     </td>

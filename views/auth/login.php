@@ -13,9 +13,9 @@ require __DIR__ . '/../partials/head.php';
 
                 <h1 id="auth-title">Connexion</h1>
 
-                <?php if ($errors !== []): ?>
+                <?php if ($errors !== []) : ?>
                     <ul class="form-errors" role="alert">
-                        <?php foreach ($errors as $error): ?>
+                        <?php foreach ($errors as $error) : ?>
                             <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
                         <?php endforeach; ?>
                     </ul>

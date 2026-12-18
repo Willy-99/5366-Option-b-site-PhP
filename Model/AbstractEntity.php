@@ -8,7 +8,7 @@ abstract class AbstractEntity
     /**
      * Constructeur de la classe.
      * Si un tableau associatif est passé en paramètre, on hydrate l'entité.
-     * 
+     *
      * @param array $data
      */
 
@@ -37,7 +37,7 @@ abstract class AbstractEntity
         }
     }
 
-    /** 
+    /**
      * Setter pour l'id.
      * @param int $id
      * @return void

@@ -91,7 +91,8 @@ final class AccountController
             $this->redirect('index.php?page=connexion');
         }
 
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+        if (
+            $_SERVER['REQUEST_METHOD'] !== 'POST'
             || !$this->csrfService->isValid($_POST['csrf_token'] ?? null)
         ) {
             http_response_code(403);
@@ -116,7 +117,8 @@ final class AccountController
             $this->redirect('index.php?page=connexion');
         }
 
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+        if (
+            $_SERVER['REQUEST_METHOD'] !== 'POST'
             || !$this->csrfService->isValid($_POST['csrf_token'] ?? null)
         ) {
             http_response_code(403);
@@ -146,7 +148,8 @@ final class AccountController
             $this->redirect('index.php?page=connexion');
         }
 
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+        if (
+            $_SERVER['REQUEST_METHOD'] !== 'POST'
             || !$this->csrfService->isValid($_POST['csrf_token'] ?? null)
         ) {
             http_response_code(403);
@@ -185,7 +188,8 @@ final class AccountController
             $this->redirect('index.php?page=connexion');
         }
 
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+        if (
+            $_SERVER['REQUEST_METHOD'] !== 'POST'
             || !$this->csrfService->isValid($_POST['csrf_token'] ?? null)
         ) {
             http_response_code(403);
