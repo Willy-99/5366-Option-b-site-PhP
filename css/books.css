@@ -9,13 +9,13 @@
 .book-card-link:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
 .book-card { min-width: 0; }
 .catalogue-book-link { width: min(200px, 100%); height: 324px; justify-self: center; }
-.catalogue-book-card { width: 100%; height: 324px; border-radius: 0 0 10px 10px; background: #FFFFFF; }
+.catalogue-book-card { width: 100%; height: 324px; overflow: hidden; border-radius: 0 0 10px 10px; background: #FFFFFF; box-shadow: 0 8px 20px rgba(29, 52, 43, .12); }
 .catalogue-book-card .cover { width: 100%; height: auto; aspect-ratio: 1; padding: 0; box-shadow: none; }
 .catalogue-book-card .cover::after { content: none; }
-.catalogue-book-card .book-info { display: block; box-sizing: border-box; width: calc(100% + 20px); height: 124px; margin-left: -10px; padding: 24px 14px; overflow: hidden; border-radius: 0 0 10px 10px; background: #FFFFFF; }
-.catalogue-book-card .book-info h3 { margin: 0 0 16px; color: #000000; font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 400; }
-.catalogue-book-card .book-info p { margin: 0; color: #A6A6A6; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
-.catalogue-book-card .book-info .book-seller { margin-top: 27px; color: #A6A6A6; font-size: 10px; font-style: italic; }
+.catalogue-book-card .book-info { display: block; box-sizing: border-box; width: 100%; height: 124px; margin: 0; padding: 20px 14px 22px; overflow: hidden; border-radius: 0 0 10px 10px; background: #FFFFFF; }
+.catalogue-book-card .book-info h3 { margin: 0 0 12px; overflow: hidden; color: #000000; font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 400; line-height: 19.2px; text-overflow: ellipsis; white-space: nowrap; }
+.catalogue-book-card .book-info p { margin: 0; overflow: hidden; color: #A6A6A6; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 16.8px; text-overflow: ellipsis; white-space: nowrap; }
+.catalogue-book-card .book-info .book-seller { margin-top: 22px; color: #A6A6A6; font-size: 10px; font-style: italic; line-height: 12px; }
 .catalogue-book-card:hover .cover { transform: none; box-shadow: none; }
 .catalogue-book-link:hover .catalogue-book-card { transform: translateY(-4px); }
 .catalogue-book-card { transition: transform .2s ease; }

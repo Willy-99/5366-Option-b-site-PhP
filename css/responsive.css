@@ -15,7 +15,7 @@
     .hero { grid-template-columns: 1fr 1fr; }
     .hero-copy { padding: 60px clamp(24px, 7vw, 72px); }
     .hero h1 { height: auto; min-height: 96px; }
-    .hero-intro { height: auto; min-height: 95px; }
+    .hero-intro { height: auto; min-height: 0; }
     .hero-art { min-height: 580px; }
     .catalogue-page .catalogue-results { padding-top: 12px; }
     .book-grid { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
@@ -45,7 +45,7 @@
     .how-it-works .how-inner { width: calc(100% - 40px); }
     .how-actions > .button { width: 100%; max-width: none; }
     .hero h1 { width: min(335px, 100%); height: 80px; min-height: 80px; font-size: 36px; }
-    .hero-intro { width: min(337px, 100%); height: 95px; min-height: 95px; }
+    .hero-intro { width: min(337px, 100%); height: auto; min-height: 0; }
     .hero-art { width: 100%; min-height: 0; padding: 0; }
     .hero-photo { width: 100%; min-height: 0; align-items: stretch; margin: 0; }
     .hero-photo img, .hero-photo .image-credit { width: 100%; }
@@ -59,17 +59,17 @@
     .home-book-grid { width: calc(100vw - 40px); max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: space-between; gap: 23px 15px; }
     .catalogue-page .catalogue-results .book-grid { width: calc(100vw - 40px); margin-left: calc(50% - 50vw + 20px); grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: space-between; gap: 23px 15px; }
     .catalogue-book-link { width: min(160px, 100%); height: auto; }
-    .catalogue-book-card { height: auto; }
-    .catalogue-book-card .book-info { width: calc(100% + 16px); height: 99.2px; margin-left: -8px; padding: 19.2px 11.2px; border-radius: 0 0 8px 8px; }
-    .catalogue-book-card .book-info h3 { margin-bottom: 12.8px; font-size: 12.8px; }
-    .catalogue-book-card .book-info p { font-size: 11.2px; }
-    .catalogue-book-card .book-info .book-seller { margin-top: 21.6px; font-size: 8px; }
+    .catalogue-book-card { height: auto; overflow: hidden; border-radius: 0 0 8px 8px; box-shadow: 0 8px 20px rgba(29, 52, 43, .12); }
+    .catalogue-book-card .book-info { width: 100%; height: 99.2px; margin: 0; padding: 16px 11.2px 18px; border-radius: 0 0 8px 8px; }
+    .catalogue-book-card .book-info h3 { margin: 0 0 6px; overflow: hidden; font-size: 12.8px; line-height: 16.8px; text-overflow: ellipsis; white-space: nowrap; }
+    .catalogue-book-card .book-info p { overflow: hidden; font-size: 11.2px; line-height: 14px; text-overflow: ellipsis; white-space: nowrap; }
+    .catalogue-book-card .book-info .book-seller { margin-top: 18px; font-size: 8px; line-height: 10.4px; }
     .cover { height: 220px; padding: 16px; }
     .book-detail-page .book-detail-cover { box-sizing: border-box; width: min(375px, 100%); height: auto; min-height: 0; padding: 0; aspect-ratio: 720 / 863; }
     .cover-title { font-size: 23px; }
     .book-info { display: block; }
     .available { display: inline-block; margin-top: 8px; }
-    .how-it-works { padding: 62px 0; }
+    .how-it-works { padding: 80px 0 62px; }
     .steps { grid-template-columns: 1fr; }
     .values-section { padding: 0 0 70px; }
     .page-home .values-banner { width: min(375px, 100%); height: 425px; aspect-ratio: auto; margin: 0 auto 42px; }

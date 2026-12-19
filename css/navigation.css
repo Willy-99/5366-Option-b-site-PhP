@@ -23,7 +23,8 @@
 .header-actions { margin-left: auto; }
 .header-actions .header-account { margin-left: 72px; }
 .header-actions .header-connection { margin-left: 58px; }
-.site-header::after { position: absolute; top: 50%; right: 606px; width: 1px; height: 19px; transform: translateY(-50%); background: #D9D9D9; content: ""; pointer-events: none; }
+.header-actions > .header-login:first-child { position: relative; }
+.header-actions > .header-login:first-child::before { position: absolute; top: 50%; right: calc(100% + 58px); width: 1px; height: 19px; transform: translateY(-50%); background: #D9D9D9; content: ""; pointer-events: none; }
 .header-logout-form { margin: 0; }
 .header-login { display: inline-flex; align-items: center; gap: 7px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; transition: color .2s ease, font-weight .15s ease; }
 .header-icon { width: 17px; height: 17px; flex: 0 0 auto; }
@@ -35,6 +36,6 @@
 .mobile-menu-toggle { display: none; }
 
 @media (max-width: 820px) {
-    .site-header::after { display: none; }
+    .header-actions > .header-login:first-child::before { display: none; }
 }
 
