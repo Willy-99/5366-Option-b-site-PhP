@@ -1,0 +1,206 @@
+/* Commande de contraste dans l’en-tête */
+.contrast-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+    margin-right: 20px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #292929;
+    cursor: pointer;
+}
+.contrast-toggle:hover, .contrast-toggle[aria-pressed="true"] {
+    background: transparent;
+    color: #006D41;
+    box-shadow: inset 0 -2px #006D41;
+}
+.contrast-toggle:focus-visible {
+    outline: 3px solid #006D41;
+    outline-offset: 3px;
+}
+.header-divider {
+    display: block;
+    flex: 0 0 1px;
+    width: 1px;
+    height: 19px;
+    margin-right: 58px;
+    background: #A6A6A6;
+}
+.contrast-toggle[hidden], .header-divider[hidden] { display: none; }
+.header-actions > .header-login::before { content: none; }
+
+@media (min-width: 821px) and (max-width: 1150px) {
+    .header-divider { margin-right: 20px; }
+}
+@media (min-width: 561px) and (max-width: 820px) {
+    .header-divider { margin-right: 8px; }
+    .contrast-toggle { margin-right: 4px; }
+}
+@media (max-width: 560px) {
+    .header-divider { display: none; }
+    .contrast-toggle {
+        width: auto;
+        height: auto;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 6px 10px;
+        gap: 8px;
+        border-radius: 6px;
+        font: 400 14px 'Inter', Arial, sans-serif;
+    }
+    .contrast-toggle::after { content: 'Contraste renforcé'; }
+}
+
+/* Les couleurs du thème habituel restent inchangées. */
+html[data-contrast="high"] {
+    color-scheme: light;
+    --ink: #111111;
+    --dark-grey: #111111;
+    --muted: #404040;
+    --grey: #404040;
+    --paper: #FFFFFF;
+    --white: #FFFFFF;
+    --light-grey: #FFFFFF;
+    --green: #006D41;
+    --green-dark: #004A2C;
+    --button-green-dark: #004A2C;
+    --line: #555555;
+}
+html[data-contrast="high"] :where(body *) { color: #111111 !important; }
+html[data-contrast="high"] body,
+html[data-contrast="high"] :is(.site-header, .site-footer, .page-home, .hero, .hero-art,
+    .page-home .catalogue, .how-it-works, .values-section, .catalogue-page,
+    .auth-login-page, .auth-register-page, .account-page, .public-profile-page,
+    .messages-page, .messages-main, .messages-layout, .conversation-list, .conversation-panel) {
+    background-color: #FFFFFF !important;
+}
+html[data-contrast="high"] :is(.button-green, .button-green:hover) {
+    background: #006D41 !important;
+    border-color: #006D41 !important;
+}
+html[data-contrast="high"] :is(.button-green, .button-green *, .brand-mark, .brand-mark *,
+    .message-count, .message-count *, .contrast-toggle[aria-pressed="true"],
+    .contrast-toggle[aria-pressed="true"] *) { color: #FFFFFF !important; }
+html[data-contrast="high"] .brand-mark { background: #006D41 !important; }
+html[data-contrast="high"] .contrast-toggle[aria-pressed="true"] { background: #111111 !important; }
+html[data-contrast="high"] :is(.button-light, .account-save-button, .book-owner) {
+    background-color: #FFFFFF !important;
+    border: 1px solid #006D41 !important;
+}
+html[data-contrast="high"] :is(.availability-available, .availability-unavailable) {
+    background: #FFFFFF !important;
+    border: 1px solid #111111 !important;
+}
+html[data-contrast="high"] :is(input, textarea, select) {
+    background-color: #FFFFFF !important;
+    border-color: #555555 !important;
+}
+html[data-contrast="high"] :is(input, textarea)::placeholder {
+    color: #404040 !important;
+    opacity: 1;
+}
+html[data-contrast="high"] .message-body,
+html[data-contrast="high"] .message-mine .message-body {
+    background: #FFFFFF !important;
+    border: 1px solid #555555;
+}
+html[data-contrast="high"] :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #004A2C !important;
+    outline-offset: 3px;
+}
+@media (forced-colors: active) {
+    .contrast-toggle { border: 1px solid ButtonText; }
+    .contrast-toggle:focus-visible { outline: 3px solid Highlight; }
+}
+html[data-contrast="high"] .values-title-band { background: #FFFFFF !important; }
+html[data-contrast="high"] .conversation-unread { color: #FFFFFF !important; }
+html[data-contrast="high"] .contrast-toggle:hover {
+    background: #111111 !important;
+    color: #FFFFFF !important;
+}
+
+/* Le menu conserve assez de place sur les écrans intermédiaires. */
+@media (min-width: 561px) and (max-width: 820px) {
+    .site-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 8px 20px;
+        gap: 0;
+    }
+    .mobile-menu-toggle {
+        width: 42px;
+        height: 42px;
+        padding: 9px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+    .mobile-menu-toggle span {
+        width: 24px;
+        height: 2px;
+        display: block;
+        border-radius: 2px;
+        background: var(--dark-grey);
+    }
+    .header-menu { grid-column: 1 / -1; display: none; width: 100%; }
+    .site-header.is-menu-open .header-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-top: 12px;
+        padding: 18px 0 8px;
+        border-top: 1px solid var(--line);
+    }
+    .site-header .header-menu .main-nav, .site-header .header-menu .header-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+    }
+    .header-actions .header-account, .header-actions .header-connection { margin-left: 0; }
+    .header-divider { display: none; }
+    .contrast-toggle { margin: 0; }
+}
+/* Le séparateur précède la commande de contraste. */
+.header-divider { order: -1; margin-right: 12px; }
+.contrast-toggle svg { width: 16px; height: 16px; }
+@media (min-width: 821px) and (max-width: 1150px) {
+    .header-divider { margin-right: 10px; }
+    .contrast-toggle { margin-right: 10px; }
+}
+@media (min-width: 561px) and (max-width: 820px) {
+    .contrast-toggle { margin-right: 0; }
+}
+/* Le fond du bouton reste transparent sur le header. */
+.contrast-toggle:hover,
+.contrast-toggle[aria-pressed="true"] {
+    background: transparent;
+    color: #006D41;
+    box-shadow: none;
+    text-decoration: none;
+}
+html[data-contrast="high"] .contrast-toggle,
+html[data-contrast="high"] .contrast-toggle:hover,
+html[data-contrast="high"] .contrast-toggle[aria-pressed="true"] {
+    background: transparent !important;
+    box-shadow: none;
+}
+html[data-contrast="high"] .contrast-toggle:hover,
+html[data-contrast="high"] .contrast-toggle[aria-pressed="true"],
+html[data-contrast="high"] .contrast-toggle[aria-pressed="true"] * {
+    color: #006D41 !important;
+}

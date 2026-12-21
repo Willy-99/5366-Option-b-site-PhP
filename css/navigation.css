@@ -11,10 +11,10 @@
 }
 
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 600; letter-spacing: 0; white-space: nowrap; color: var(--green); text-decoration: none; }
-.brand-mark { position: relative; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 1px; border-radius: 8.5px; background: var(--green); color: white; font-family: 'Playfair Display', Georgia, serif; font-size: 16px; font-weight: 700; font-style: normal; }
-.brand-mark span { position: relative; font: size 15px; line-height: 1; }
-.brand-mark span:first-child { left: 11px; top: 4px; }
-.brand-mark span:last-child { right: 11px; bottom: 4px; }
+.brand-mark { position: relative; width: 51px; height: 51px; flex: 0 0 51px; display: block; border-radius: 8.5px; background: var(--green); color: #FFFFFF; font-family: var(--serif); font-size: 27px; font-weight: 600; font-style: normal; }
+.brand-mark span { position: absolute; line-height: 1; }
+.brand-mark span:first-child { top: 9px; left: 10px; }
+.brand-mark span:last-child { right: 9px; bottom: 8px; }
 .main-nav { display: flex; align-items: center; gap: 44px; margin-left: 78px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; }
 .main-nav a { transition: color .2s ease, font-weight .15s ease; }
 .main-nav a:hover { color: var(--green-dark); font-weight: 700; }
@@ -27,7 +27,9 @@
 .header-actions > .header-login:first-child::before { position: absolute; top: 50%; right: calc(100% + 58px); width: 1px; height: 19px; transform: translateY(-50%); background: #D9D9D9; content: ""; pointer-events: none; }
 .header-logout-form { margin: 0; }
 .header-login { display: inline-flex; align-items: center; gap: 7px; color: var(--dark-grey); font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; transition: color .2s ease, font-weight .15s ease; }
-.header-icon { width: 17px; height: 17px; flex: 0 0 auto; }
+.header-icon { flex: 0 0 auto; }
+.message-icon { width: 15px; height: 14px; }
+.account-icon { width: 10px; height: 13px; }
 .header-login:hover { color: var(--green-dark); font-weight: 700; }
 .header-logout { padding: 0; border: 0; border-radius: 0; background: transparent; color: #292929; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.02em; text-align: left; cursor: pointer; }
 .header-logout:hover, .header-logout:focus-visible { background: transparent; color: #292929; font-weight: 400; }
@@ -39,3 +41,6 @@
     .header-actions > .header-login:first-child::before { display: none; }
 }
 
+
+.site-header { min-height: 80px; }
+.main-nav, .header-login { letter-spacing: .02em; }

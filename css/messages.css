@@ -21,7 +21,7 @@
 .conversation-header { min-height: 82px; padding: 18px 22px; display: flex; align-items: center; gap: 12px; }
 .conversation-header h2 { margin: 0 0 4px; font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 600; }
 .conversation-header p { margin: 0; color: var(--muted); font-size: 10px; }
-.message-thread { flex: 1; min-height: 0; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 14px; overflow-y: auto; }
+.message-thread { flex: 1; min-height: 0; padding: 22px 22px 22px 44px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 14px; overflow-y: auto; }
 .thread-empty { align-self: center; max-width: 370px; margin: auto; color: var(--muted); font-size: 12px; line-height: 1.7; text-align: center; }
 .message-bubble { width: fit-content; max-width: min(76%, 628px); padding: 0; border: 0; border-radius: 0; background: transparent; }
 .message-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; color: var(--grey); font-family: 'Inter', Arial, sans-serif; font-size: 10px; line-height: 14px; }
@@ -34,8 +34,8 @@
 .message-mine .message-meta { justify-content: flex-end; }
 .message-theirs { align-self: flex-start; margin-right: auto; }
 .message-theirs .message-meta { justify-content: flex-start; }
-.message-compose { box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 0 16px 20px; }
-.message-compose textarea { box-sizing: border-box; flex: 0 1 628px; width: 628px; height: 49px; min-height: 49px; max-height: 49px; padding: 0 12px 0 44px; resize: none; border: 1px solid #d7ded8; border-radius: 6px; outline: none; color: var(--ink); font: inherit; font-size: 12px; line-height: 47px; }
+.message-compose { box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 0 16px 50px; }
+.message-compose textarea { box-sizing: border-box; flex: 1 1 628px; width: 628px; height: 49px; min-height: 49px; max-height: 49px; padding: 0 12px 0 44px; resize: none; border: 1px solid #d7ded8; border-radius: 6px; outline: none; color: var(--ink); font: inherit; font-size: 12px; line-height: 47px; }
 .message-compose textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(19, 139, 101, .12); }
 .message-compose > .button { box-sizing: border-box; flex: 0 0 auto; width: 132px; height: 49px; min-height: 49px; padding: 0 12px; border: 0; border-radius: 6px; cursor: pointer; }
 .message-compose textarea:disabled { color: #A6A6A6; cursor: not-allowed; }

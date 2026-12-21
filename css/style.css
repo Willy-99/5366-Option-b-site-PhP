@@ -1,3 +1,4 @@
+@import url("fonts.css");
 /* Point d’entrée des feuilles CSS du projet. */
 @import url("base.css");
 @import url("navigation.css");
@@ -10,3 +11,5 @@
 @import url("profile.css");
 @import url("messages.css");
 @import url("responsive.css");
+
+@import url('contrast.css');
