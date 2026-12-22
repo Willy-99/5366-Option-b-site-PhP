@@ -5,7 +5,6 @@
 .footer-legal { text-decoration: none; }
 .footer-legal { margin-right: 40px; }
 .footer-copyright { margin-right: 40px; }
-.footer-legal:hover { text-decoration: underline; }
 .footer-logo { display: flex; align-items: center; justify-content: center; width: 22px; height: 18px; }
 .footer-logo svg { display: block; width: 22px; height: 18px; }
 

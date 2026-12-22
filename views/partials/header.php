@@ -23,7 +23,7 @@
                     <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
                 </svg>
             </button>
-            <span class="header-divider" aria-hidden="true" hidden></span>
+            <span class="header-divider" hidden></span>
         <a class="header-login <?= $currentPage === 'messagerie' ? 'is-current' : '' ?>" href="index.php?page=messagerie" <?= $currentPage === 'messagerie' ? 'aria-current="page"' : '' ?>>
     <svg class="header-icon message-icon"
         width="15"
