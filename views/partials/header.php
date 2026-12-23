@@ -17,13 +17,7 @@
         </nav>
 
         <div class="header-actions">
-            <button class="contrast-toggle" type="button" aria-label="Contraste renforcé" aria-pressed="false" title="Contraste renforcé" hidden>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
-                    <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
-                </svg>
-            </button>
-            <span class="header-divider" hidden></span>
+            <span class="header-divider" aria-hidden="true"></span>
         <a class="header-login <?= $currentPage === 'messagerie' ? 'is-current' : '' ?>" href="index.php?page=messagerie" <?= $currentPage === 'messagerie' ? 'aria-current="page"' : '' ?>>
     <svg class="header-icon message-icon"
         width="15"
@@ -88,44 +82,6 @@
                 menuToggle.setAttribute('aria-expanded', 'false');
                 menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
                 header.classList.remove('is-menu-open');
-            }
-        });
-    })();
-</script>
-
-<script>
-    (() => {
-        const button = document.querySelector('.contrast-toggle');
-        const divider = document.querySelector('.header-divider');
-        if (!button) return;
-
-        const root = document.documentElement;
-        const applyContrast = (enabled) => {
-            if (enabled) {
-                root.dataset.contrast = 'high';
-            } else {
-                delete root.dataset.contrast;
-            }
-            button.setAttribute('aria-pressed', String(enabled));
-        };
-
-        applyContrast(root.dataset.contrast === 'high');
-        button.hidden = false;
-        if (divider) divider.hidden = false;
-
-        button.addEventListener('click', () => {
-            const enabled = root.dataset.contrast !== 'high';
-            applyContrast(enabled);
-            try {
-                localStorage.setItem('tomtroc-contrast', enabled ? 'high' : 'normal');
-            } catch (error) {
-                // Le choix reste actif sur cette page.
-            }
-        });
-
-        window.addEventListener('storage', (event) => {
-            if (event.key === 'tomtroc-contrast' || event.key === null) {
-                applyContrast(event.newValue === 'high');
             }
         });
     })();

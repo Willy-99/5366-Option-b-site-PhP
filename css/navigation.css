@@ -44,3 +44,7 @@
 
 .site-header { min-height: 80px; }
 .main-nav, .header-login { letter-spacing: .02em; }
+
+.header-divider { flex: 0 0 1px; width: 1px; height: 19px; margin-right: 58px; background: #A6A6A6; }
+@media (max-width: 1150px) { .header-divider { margin-right: 20px; } }
+@media (max-width: 820px) { .header-divider { display: none; } }
