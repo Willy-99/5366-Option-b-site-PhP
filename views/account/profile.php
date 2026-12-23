@@ -153,6 +153,7 @@ require __DIR__ . '/../partials/head.php';
                     </tbody>
                 </table>
             </div>
+            <?php require __DIR__ . '/../partials/library-tools.php'; ?>
         </section>
 
     </main>
